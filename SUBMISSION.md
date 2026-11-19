@@ -10,15 +10,17 @@ Evaluate whether specialist collaboration plus critique can make an LLM's marine
 flowchart TD
   C[Coordinator] --> O[Ocean Data Agent]
   C --> B[Biodiversity Agent]
+  C --> S[Provenance Agent]
   O --> R[Reasoning Agent]
   B --> R
+  S --> R
   R --> K[Critic Agent]
   K -->|approve| P[Report Agent]
   K -->|challenge| V[One revision or verified fallback]
   V --> P
 ```
 
-FastAPI handles source selection, upload, and report requests; the frontend is plain HTML, CSS, and JavaScript. Specialist computations are deterministic. When a server API key is set, separate LLM turns generate the proposal, independent critique, and at most one revision. The final report includes evidence IDs, an agent trace, limitations, time, and token counts.
+FastAPI handles source selection, upload, and report requests; the frontend is plain HTML, CSS, and JavaScript. LangGraph holds investigation state and uses conditional edges to route a question to assigned specialists, handle a provenance follow-up, and choose between publishing or one revision after critique. Specialist measurements are deterministic. With LLM mode, a bounded coordinator selects tasks, individual specialists select from verified claims, and separate LLM turns generate the proposal and independent critique. An ocean measurement check is always required for the heat-stress category. The final report includes assignments, evidence IDs, an agent trace, limitations, time, and token counts. The provenance role checks supplied records and cannot authenticate an external dataset independently.
 
 ## Data and reproducibility
 

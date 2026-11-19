@@ -2,6 +2,8 @@
 
 ORCA is an educational Agentic AI project. It orchestrates specialist agents to investigate coral heat stress, records their evidence and critique, and produces a traceable report. See [WORKPLAN.md](WORKPLAN.md) for milestones and evaluation.
 
+LangGraph routes each question through evidence collection, coordination, specialist nodes, reasoning, critique, and a bounded revision when required. The coordinator assigns ocean-data, biodiversity, and/or provenance work (the ocean measurement check is always required for the heat-stress category). With LLM mode enabled, the coordinator chooses additional tasks, each specialist selects from verified findings, and a specialist may request a provenance follow-up. The offline mode uses deterministic task routing and specialist computations. This is a bounded investigation of coral thermal stress, not a general-purpose oceanographic agent system.
+
 ## Run locally (Windows PowerShell)
 
 ```powershell
@@ -62,7 +64,8 @@ The example file is [data/sample.csv](data/sample.csv). Uploaded rows are held i
 ## Structure
 
 ```text
-orca/workflow.py   CSV validation, specialist analyses, LLM roles, critic, trace
+orca/workflow.py   CSV validation, LLM adapters, and investigation entry point
+orca/graph.py      LangGraph nodes, conditional routing, state, report assembly
 orca/api.py        FastAPI routes and static UI delivery
 web/               HTML, CSS, JavaScript frontend
 data/sample.csv    Explicitly synthetic demonstration records

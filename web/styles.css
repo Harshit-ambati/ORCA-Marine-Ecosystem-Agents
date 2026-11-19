@@ -57,3 +57,11 @@ main{padding:0 clamp(24px,5vw,88px)}.masthead{min-height:435px;display:grid;grid
 .chart-label,.chart-empty{fill:#a9a9a9;font:10px 'IBM Plex Mono',monospace}.chart-empty{letter-spacing:.05em}
 .chart-point{fill:#f0f0f0;stroke:#181818;stroke-width:1.5}.chart-scroll a:hover .chart-point,.chart-scroll a:focus .chart-point{fill:#fff;stroke:#fff;stroke-width:4}
 @media(max-width:600px){.timeline-heading{align-items:start;flex-direction:column}.timeline-controls{width:100%}}
+.specialist-section{border-bottom:1px solid #404040}
+.specialist-outputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:1px;background:#404040;border-top:1px solid #404040}
+.specialist-card{min-width:0;background:#1c1c1c;padding:20px clamp(18px,2vw,30px)}
+.specialist-task,.specialist-refs{font:500 9px/1.7 'IBM Plex Mono',monospace;color:#999}
+.specialist-card h4{font:700 12px Manrope,Arial,sans-serif;color:#eee;margin:12px 0 7px}
+.specialist-card p{font-size:10px;line-height:1.6;color:#bbb;margin:0 0 14px}
+.specialist-refs a{margin-right:5px}
+.specialist-selection{display:block;margin-top:9px;font:500 9px 'IBM Plex Mono',monospace;color:#aaa}

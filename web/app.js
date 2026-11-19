@@ -146,6 +146,27 @@ function sourceLink(source) {
     return node("span", source);
   }
 }
+function renderSpecialists(result) {
+  const outputs = result.specialist_outputs || [];
+  $("assignment-count").textContent = `${outputs.length} ASSIGNED`;
+  $("specialist-outputs").replaceChildren(...outputs.map((output, index) => {
+    const article = node("article", "", "specialist-card");
+    article.append(node("span", `0${index + 1} / ${output.task.toUpperCase()}`, "specialist-task"),
+      node("h4", output.agent), node("p", output.summary));
+    const refs = node("div", "", "specialist-refs");
+    refs.append(node("span", `${output.evidence_ids.length} EVIDENCE RECORD(S) · `));
+    for (const id of output.evidence_ids.slice(0, 8)) {
+      const link = node("a", id, "evidence-link");
+      link.href = recordHref(id);
+      refs.append(link, " ");
+    }
+    if (output.evidence_ids.length > 8) refs.append(`+ ${output.evidence_ids.length - 8} more in source records`);
+    article.append(refs);
+    if (output.selected_claims.length) article.append(node("small",
+      `${output.selected_claims.length} verified finding(s) selected`, "specialist-selection"));
+    return article;
+  }));
+}
 function showReport(result) {
   $("empty").hidden = true;
   $("report").hidden = false;
@@ -155,9 +176,10 @@ function showReport(result) {
   $("mode").textContent = result.mode === "llm" ? "LLM agents" : "Rule-based demo";
   $("summary").textContent = result.summary;
   $("site-title").textContent = result.site;
-  $("metrics").textContent = `${result.metrics?.latency_ms ?? 0} ms · ${result.metrics?.calls ?? 0} LLM calls · ${result.metrics?.input_tokens ?? 0} input tokens · ${result.metrics?.output_tokens ?? 0} output tokens`;
+  $("metrics").textContent = `${result.orchestration === "langgraph" ? "LangGraph · " : ""}${result.metrics?.latency_ms ?? 0} ms · ${result.metrics?.calls ?? 0} LLM calls · ${result.metrics?.input_tokens ?? 0} input tokens · ${result.metrics?.output_tokens ?? 0} output tokens`;
   renderClaims(result);
   renderTimeline(result.evidence);
+  renderSpecialists(result);
   fillList($("limitations"), result.limitations, "No additional data limitations recorded.");
   $("review-tag").textContent = result.mode === "llm"
     ? (result.revised ? "Critic challenged and revised" : "Critic approved")
@@ -199,6 +221,10 @@ function downloadReport() {
       `- ${claim} (Evidence: ${(result.claim_evidence?.[claim] || []).join(", ") || "none"})`) : ["- No supported findings for this period."]),
     "", "## Limitations", "",
     ...result.limitations.map((item) => `- ${item}`),
+    "", "## Specialist assignments", "",
+    `Coordinator assigned: ${(result.plan || []).join(", ") || "none"}`,
+    ...(result.specialist_outputs || []).map((output) =>
+      `- **${output.agent} (${output.task}):** ${output.summary} (Evidence: ${output.evidence_ids.join(", ") || "none"})`),
     "", "## Agent trace", "",
     ...result.trace.map((item) =>
       `- **${item.agent} / ${item.action}:** ${item.detail} (Evidence: ${item.evidence.join(", ") || "none"})`),
@@ -210,6 +236,7 @@ function downloadReport() {
       row.bleaching_observed === null ? "Not recorded" : row.bleaching_observed ? "Yes" : "No", row.source
     ].map(markdownCell).join(" | ")).map((row) => `| ${row} |`),
     "", "## Run metrics", "",
+    `- Orchestration: ${result.orchestration || "unspecified"}`,
     `- Model: ${result.metrics?.model || "none"}`,
     `- Calls: ${result.metrics?.calls ?? 0}`,
     `- Input tokens: ${result.metrics?.input_tokens ?? 0}`,
