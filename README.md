@@ -50,7 +50,7 @@ Upload a UTF-8 CSV under 2 MB with these columns:
 | `bleaching_observed` | `true`, `false`, or blank for no observation |
 | `source` | Dataset or observation provenance |
 
-The example file is [data/sample.csv](data/sample.csv). Uploaded rows are held in memory for this development prototype and are lost when the server restarts. A real-data adapter and documented source metadata are next milestones. CSV values should be mapped to one consistent geographic site and compatible time period before drawing conclusions.
+The example file is [data/sample.csv](data/sample.csv). Uploaded rows are held in memory for this development prototype and are lost when the server restarts. CSV values should be mapped to one consistent geographic site and compatible time period before drawing conclusions.
 
 ## API
 
@@ -63,7 +63,9 @@ The example file is [data/sample.csv](data/sample.csv). Uploaded rows are held i
 
 ```text
 orca/workflow.py   CSV validation, specialist analyses, LLM roles, critic, trace
+orca/guardrails.py Proposal and evidence validation
 orca/api.py        FastAPI routes and static UI delivery
+evaluation/        Annotated cases, evaluation runner, and result snapshots
 web/               HTML, CSS, JavaScript frontend
 data/sample.csv    Explicitly synthetic demonstration records
 tests/             Focused workflow and API checks
@@ -82,16 +84,19 @@ The two LLM result files include each case's answer for human review. Both modes
 
 Use **Load NOAA Florida Keys example** for a bundled, offline 12-day excerpt from the [official station archive](https://coralreefwatch.noaa.gov/product/vs/data/florida_keys.txt), 10–21 August 2023. **Refresh from NOAA** downloads a selected period (at most 366 days) from that fixed source. The parser maps `SST@90th_HS` to sea surface temperature, `SSTA@90th_HS` to anomaly, `DHW_from_90th_HS>1` to DHW, and preserves the separate seven-day maximum alert code. Regional virtual station values are satellite heat-stress indicators; they are not direct bleaching observations. Uploaded and imported datasets are kept in server memory until restart.
 
-The API also provides `GET /api/datasets/noaa-offline`, `GET /api/noaa/stations`, and `POST /api/noaa/import` with JSON `station`, `start`, `end`. Claims in the report link to source row IDs. LLM mode uses a reasoner, independent critic, at most one revision, and a verified fallback. It logs latency and actual token counts; dollar cost depends on current model pricing.
+The API also provides `GET /api/datasets/noaa-offline`, `GET /api/noaa/stations`, and `POST /api/noaa/import` with JSON `station`, `start`, `end`. Claims in the report link to source row IDs. LLM mode uses a reasoner and a critic. The publication guardrails require the computed risk, every evidence-backed finding, and the recorded limitations. After at most one revision, unresolved issues trigger a deterministic fallback. The public report uses verified wording and excludes free-form model drafts and critic feedback. The workflow logs latency and actual token counts.
 
 Run the reproducible evaluation from the repository root:
 
 ```powershell
 python -m unittest discover -s tests -v
-python -m evaluation.run --output evaluation/baseline_results.json
+python -m evaluation.run --suite baseline --check
+python -m evaluation.run --suite noaa --check
+python -m evaluation.run --suite reefs --check
+python -m evaluation.run --suite guardrails --check
 # Optional with GEMINI_API_KEY and google-genai installed:
 python -m evaluation.run --llm --output evaluation/collaborative_results.json
 python -m evaluation.run --single-agent --output evaluation/single_agent_results.json
 ```
 
-The 20-case deterministic result checks implementation behavior against annotated teaching labels; it does not estimate ecological predictive accuracy. The LLM comparison has not been run without an API key. See [SUBMISSION.md](SUBMISSION.md) for methods, limitations, and demo script. The risk labels `<4`, `4–<8`, and `≥8` DHW are educational categories, distinct from NOAA's operational alert codes.
+The offline suites cover 20 baseline cases, 8 Florida Keys NOAA cases, 5 reef cases, and 11 guardrail cases with simulated model responses. The reef suite covers archived NOAA Coral Reef Watch records for Cheeca Rocks and Southeast Florida. It also checks separately attributed NOAA AOML field observations at Cheeca Rocks. These suites test agreement with annotated evidence and guardrail behavior. Estimating ecological predictive accuracy would require independent validation. The optional live-model comparison requires an API key. See [SUBMISSION.md](SUBMISSION.md) for methods, limitations, and demo script. The risk labels `<4`, `4–<8`, and `≥8` DHW are educational categories, distinct from NOAA's operational alert codes.
