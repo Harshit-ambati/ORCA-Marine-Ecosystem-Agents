@@ -14,7 +14,7 @@
   "total_calls": 0,
   "total_input_tokens": 0,
   "total_output_tokens": 0,
-  "mean_latency_ms": 277.4,
+  "mean_latency_ms": 525.0,
   "details": [
     {
       "id": "a1",
@@ -36,7 +36,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 4325.2,
+      "latency_ms": 8832.9,
       "model": null,
       "provider": null,
       "answer": {
@@ -71,7 +71,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 70.7,
+      "latency_ms": 70.8,
       "model": null,
       "provider": null,
       "answer": {
@@ -106,7 +106,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 67.0,
+      "latency_ms": 78.1,
       "model": null,
       "provider": null,
       "answer": {
@@ -141,7 +141,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 76.7,
+      "latency_ms": 71.5,
       "model": null,
       "provider": null,
       "answer": {
@@ -176,7 +176,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 66.1,
+      "latency_ms": 82.4,
       "model": null,
       "provider": null,
       "answer": {
@@ -207,7 +207,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 53.6,
+      "latency_ms": 76.9,
       "model": null,
       "provider": null,
       "answer": {
@@ -239,7 +239,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 57.6,
+      "latency_ms": 71.5,
       "model": null,
       "provider": null,
       "answer": {
@@ -273,7 +273,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 59.8,
+      "latency_ms": 76.9,
       "model": null,
       "provider": null,
       "answer": {
@@ -307,7 +307,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 70.8,
+      "latency_ms": 77.5,
       "model": null,
       "provider": null,
       "answer": {
@@ -337,7 +337,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 54.3,
+      "latency_ms": 75.1,
       "model": null,
       "provider": null,
       "answer": {
@@ -369,7 +369,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 65.8,
+      "latency_ms": 77.1,
       "model": null,
       "provider": null,
       "answer": {
@@ -407,7 +407,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 57.3,
+      "latency_ms": 75.0,
       "model": null,
       "provider": null,
       "answer": {
@@ -445,7 +445,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 57.7,
+      "latency_ms": 104.4,
       "model": null,
       "provider": null,
       "answer": {
@@ -484,7 +484,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 69.7,
+      "latency_ms": 84.5,
       "model": null,
       "provider": null,
       "answer": {
@@ -515,7 +515,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 58.4,
+      "latency_ms": 110.4,
       "model": null,
       "provider": null,
       "answer": {
@@ -550,7 +550,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 76.4,
+      "latency_ms": 101.2,
       "model": null,
       "provider": null,
       "answer": {
@@ -589,7 +589,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 83.6,
+      "latency_ms": 101.1,
       "model": null,
       "provider": null,
       "answer": {
@@ -628,7 +628,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 63.1,
+      "latency_ms": 117.2,
       "model": null,
       "provider": null,
       "answer": {
@@ -667,7 +667,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 67.5,
+      "latency_ms": 117.9,
       "model": null,
       "provider": null,
       "answer": {
@@ -699,7 +699,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 46.8,
+      "latency_ms": 97.8,
       "model": null,
       "provider": null,
       "answer": {

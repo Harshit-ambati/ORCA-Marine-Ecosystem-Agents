@@ -67,6 +67,7 @@ The example file is [data/sample.csv](data/sample.csv). Imported datasets and co
 ```text
 orca/workflow.py   CSV validation, LLM adapters, and investigation entry point
 orca/graph.py      LangGraph nodes, conditional routing, state, report assembly
+orca/guardrails.py Proposal and evidence validation
 orca/api.py        FastAPI routes and static UI delivery
 web/               HTML, CSS, JavaScript frontend
 data/sample.csv    Explicitly synthetic demonstration records
@@ -86,7 +87,7 @@ Evaluation records each case's answer and evidence links. Claim support checks w
 
 Select **Florida Keys**, **Cheeca Rocks**, or **Southeast Florida** in the NOAA station menu. **NOAA case** loads bundled windows. **Live NOAA** downloads a selected period from the corresponding official station archive. The Cheeca Rocks default window is July 31–August 1, 2023. Its two field records come from dated NOAA AOML observations, and its satellite records come from the [Cheeca Rocks 5 km virtual station](https://www.coralreefwatch.noaa.gov/product/vs_single_pixel_exp/data/AtlanticOcean_Florida_FloridaKeys_CheecaRocks.txt). The field rows and satellite rows use distinct IDs and sources. Refer to [data/README.md](data/README.md) for coverage and provenance.
 
-The API also provides `GET /api/datasets/noaa-offline`, `GET /api/noaa/stations`, and `POST /api/noaa/import` with JSON `station`, `start`, `end`. LLM mode validates the draft structure, computed risk label, evidence-linked findings, and required limitations. The report and activity stream use a verified summary template and exclude free-form draft and critique text. Uploaded source labels stay in the report but are excluded from model prompts. Invalid drafts get one revision attempt before the verified baseline is used. The API returns `guardrail_status` as `passed`, `revised`, `fallback`, or `abstained`.
+The API also provides `GET /api/datasets/noaa-offline`, `GET /api/noaa/stations`, and `POST /api/noaa/import` with JSON `station`, `start`, `end`. LLM mode validates the draft structure, computed risk label, evidence-linked findings, and required limitations. The report and activity stream use a verified summary template and exclude free-form draft and critique text. Uploaded source labels stay in the report but are excluded from model prompts. Invalid drafts get one revision attempt before the verified baseline is used. The API returns `guardrail_status` as `passed`, `revised`, `fallback`, or `abstained`. The workflow records latency and token counts reported by the provider.
 
 Run the reproducible evaluation from the repository root:
 

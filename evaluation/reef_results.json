@@ -14,7 +14,7 @@
   "total_calls": 0,
   "total_input_tokens": 0,
   "total_output_tokens": 0,
-  "mean_latency_ms": 789.9,
+  "mean_latency_ms": 1482.1,
   "details": [
     {
       "id": "cheeca-satellite-only",
@@ -43,7 +43,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 3706.4,
+      "latency_ms": 7045.8,
       "model": null,
       "provider": null,
       "answer": {
@@ -90,7 +90,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 54.8,
+      "latency_ms": 99.5,
       "model": null,
       "provider": null,
       "answer": {
@@ -133,7 +133,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 70.3,
+      "latency_ms": 102.5,
       "model": null,
       "provider": null,
       "answer": {
@@ -176,7 +176,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 57.8,
+      "latency_ms": 82.1,
       "model": null,
       "provider": null,
       "answer": {
@@ -219,7 +219,7 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "prompt_bytes": 0,
-      "latency_ms": 60.1,
+      "latency_ms": 80.4,
       "model": null,
       "provider": null,
       "answer": {

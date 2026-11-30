@@ -5,9 +5,10 @@ import os
 import time
 from pathlib import Path
 
-from orca.datasets import DATASETS, CHEECA_FIELD_SOURCE
+from evaluation.fixtures import datasets_for
+from orca.datasets import CHEECA_FIELD_SOURCE
 from orca.evidence import model_context, prompt_bytes
-from orca.noaa import STATION_SOURCES, parse_station_text
+from orca.noaa import STATION_SOURCES
 from orca.workflow import PROPOSAL_SCHEMA, _llm, _model_name, _provider
 from orca.workflow import investigate
 
@@ -45,12 +46,13 @@ def score_noaa_reference(report, case):
     """Compare measured values and linked rows to labels read from NOAA's archive."""
     rows = report["evidence"]
     by_id = {row["id"]: row for row in rows}
-    station = case.get("station", "florida_keys")
+    station = case["station"]
     field_dates = case.get("field_dates", [])
     expected = {}
     expected_rows = []
     if case["peak"] is not None:
         value, day = case["peak"]
+        value = float(value)
         row_id = f"noaa-{station}-{day}"
         expected[f"Peak DHW was {value} °C-weeks on {day}."] = [row_id]
         expected_rows.append((row_id, "dhw_c_weeks", value))
@@ -89,15 +91,9 @@ def score_noaa_reference(report, case):
 
 
 def evaluate(use_llm=False, single_agent=False, suite="baseline"):
-    datasets = dict(DATASETS)
-    casefile = "cases.json"
-    if suite == "noaa":
-        casefile = "noaa_cases.json"
-        archive = ROOT.parent / "data" / "florida_keys_2023_eval_windows.txt"
-        datasets["noaa-eval"] = parse_station_text(archive.read_text(encoding="utf-8"))
-    elif suite == "reefs":
-        casefile = "reef_cases.json"
-    cases = json.loads((ROOT / casefile).read_text(encoding="utf-8"))
+    files = {"baseline": "cases.json", "noaa": "noaa_cases.json", "reefs": "reef_cases.json"}
+    cases = json.loads((ROOT / files[suite]).read_text(encoding="utf-8"))
+    datasets = datasets_for(suite)
     results = []
     for case in cases:
         started = time.perf_counter()
