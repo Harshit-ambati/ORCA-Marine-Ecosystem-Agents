@@ -1,0 +1,11 @@
+{
+  "framework": null,
+  "buildCommand": "mkdir -p public/static && cp index.html public/ && cp app.js styles.css public/static/",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://orca-marine-ecosystem-agents.onrender.com/api/:path*"
+    }
+  ]
+}
