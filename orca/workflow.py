@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from .config import load_local_env
+from .guardrails import proposal_issues
 
 load_local_env()
 
@@ -156,16 +157,19 @@ def investigate(rows: list[dict[str, Any]], site: str, start: str, end: str,
     def turn(role, prompt, schema):
         result = _llm(role, prompt, schema)
         usage["calls"] += 1
-        tokens = result.pop("_usage", {})
+        if not isinstance(result, dict):
+            return result
+        tokens = result.get("_usage", {})
         for key in ("input_tokens", "output_tokens"):
             usage[key] += tokens.get(key, 0)
-        return result
+        return {key: value for key, value in result.items() if key != "_usage"}
 
     def metrics():
         return {**usage, "latency_ms": round((time.perf_counter() - started) * 1000, 1),
                 "model": _model_name() if use_llm else None,
                 "provider": _provider() if use_llm else None}
 
+    start, end = begin.isoformat(), finish.isoformat()
     chosen = sorted((r for r in rows if r["site"] == site and start <= r["date"] <= end), key=lambda r: r["date"])
     emit("Coordinator", "plan", f"Investigate {site} from {start} to {end}; check heat stress and observation coverage.")
     if not chosen:
@@ -174,9 +178,10 @@ def investigate(rows: list[dict[str, Any]], site: str, start: str, end: str,
         return {"mode": "llm" if use_llm else "demo", "site": site, "risk": "unknown",
                 "summary": "Insufficient data for this site and period.", "claims": [],
                 "limitations": ["No matching measurements or observations."], "evidence": [],
-                "trace": trace, "revised": False, "claim_evidence": {}, "metrics": metrics()}
+                "trace": trace, "revised": False, "claim_evidence": {},
+                "guardrail_status": "abstained", "metrics": metrics()}
     evidence = [{key: row.get(key) for key in ("id", "date", "source", "sea_surface_temp_c",
-                "temp_anomaly_c", "dhw_c_weeks", "bleaching_observed", "baa_7d_max", "hotspot_c")}
+                "temp_anomaly_c", "dhw_c_weeks", "bleaching_observed", "baa_7d_max", "hotspot_c", "record_type")}
                 for row in chosen]
     dhw_rows = [r for r in chosen if r["dhw_c_weeks"] is not None]
     peak = max(dhw_rows, key=lambda r: r["dhw_c_weeks"]) if dhw_rows else None
@@ -188,19 +193,23 @@ def investigate(rows: list[dict[str, Any]], site: str, start: str, end: str,
     limitations = []
     if not observed:
         limitations.append("No direct bleaching observations are available for this selection.")
-    if len(dhw_rows) != len(chosen):
+    if any(r["dhw_c_weeks"] is None and r.get("record_type") != "field" for r in chosen):
         limitations.append("Some rows lack a DHW measurement.")
     if any(r["source"].lower().startswith("synthetic") for r in chosen):
         limitations.append("The selected dataset is synthetic demonstration data, not a real reef assessment.")
-    if any(r.get("baa_7d_max") is not None for r in chosen):
+    if any(r.get("baa_7d_max") is not None and r.get("record_type") != "satellite_pixel" for r in chosen):
         limitations.append("NOAA virtual station values summarize a region; satellite heat stress does not establish observed bleaching.")
+    if any(r.get("record_type") == "satellite_pixel" for r in chosen):
+        limitations.append("The NOAA 5 km satellite pixel represents an area around the reef. Field observations describe the surveyed site and dates.")
     if not peak:
         limitations.append("No DHW measurement is available; heat-stress risk is unknown.")
     claim_evidence = {}
     if peak:
         claim_evidence[f"Peak DHW was {peak['dhw_c_weeks']} °C-weeks on {peak['date']}."] = [peak["id"]]
     if positives:
-        claim_evidence[f"Bleaching was recorded on {', '.join(r['date'] for r in positives)}."] = [r["id"] for r in positives]
+        dates = sorted({r["date"] for r in positives})
+        detail = ", ".join(dates) if len(dates) <= 12 else f"{len(dates)} dates from {dates[0]} to {dates[-1]}"
+        claim_evidence[f"Bleaching was recorded on {detail}."] = [r["id"] for r in positives]
     alerts = [r for r in chosen if r.get("baa_7d_max") is not None]
     if alerts:
         top = max(alerts, key=lambda r: r["baa_7d_max"])
@@ -211,50 +220,49 @@ def investigate(rows: list[dict[str, Any]], site: str, start: str, end: str,
                 "risk": risk, "claims": allowed, "limitations": limitations}
     context = {"question": question, "site": site, "period": [start, end], "risk": risk,
                "allowed_claims": allowed, "required_limitations": limitations,
-               "evidence": evidence, "observation_count": len(observed)}
+               "evidence": [{key: value for key, value in row.items() if key != "source"} for row in evidence],
+               "observation_count": len(observed)}
     proposal = fallback
     if use_llm:
         try:
             proposal = turn("reasoner", context, PROPOSAL_SCHEMA)
         except Exception as exc:
+            if (getattr(exc, "code", None) == 429 or getattr(exc, "status_code", None) == 429
+                    or "RESOURCE_EXHAUSTED" in str(exc)):
+                raise DataError("The provider quota or rate limit was reached. Retry later or use rule-based mode.") from exc
             if "API_KEY_INVALID" in str(exc) or "API key not valid" in str(exc):
                 raise DataError("Gemini rejected the API key. Use the rule-based demo or set a valid GEMINI_API_KEY on the server.") from exc
             if "CERTIFICATE_VERIFY_FAILED" in str(exc):
                 raise DataError("The Gemini connection certificate could not be verified. Check the trusted CA certificates on this computer.") from exc
             raise DataError(f"LLM reasoning failed: {type(exc).__name__}. Check model access and connectivity.") from exc
-    emit("Reasoning Agent", "propose", proposal["summary"], [r["id"] for r in chosen])
+    emit("Reasoning Agent", "propose", "Draft submitted for evidence review.", [r["id"] for r in chosen])
 
     def check(candidate):
-        feedback = []
-        if candidate["risk"] != risk:
-            feedback.append("Risk differs from the computed teaching category.")
-        if not set(candidate["claims"]).issubset(claim_evidence):
-            feedback.append("A claim is not among the evidence-linked specialist findings.")
-        if not set(limitations).issubset(candidate["limitations"]):
-            feedback.append("A required limitation was omitted.")
-        narrative = " ".join([candidate["summary"], *candidate["claims"]]).lower()
-        if not positives and any(phrase in narrative for phrase in
-                                 ("bleaching occurred", "bleaching was observed", "coral has bleached", "confirmed bleaching")):
-            feedback.append("Confirmed bleaching is unsupported without a positive observation.")
-        return feedback
+        return proposal_issues(candidate, risk, claim_evidence, limitations)
 
     feedback = check(proposal)
-    if use_llm:
+    if use_llm and not feedback:
         try:
             review = turn("critic", {"context": context, "proposal": proposal}, CRITIQUE_SCHEMA)
-            if not review["approved"]:
-                feedback.append(review["feedback"][:400])
-        except Exception as exc:
-            feedback.append(f"LLM critic unavailable ({type(exc).__name__}).")
+            if (not isinstance(review, dict) or review.keys() != {"approved", "feedback"}
+                    or type(review["approved"]) is not bool or not isinstance(review["feedback"], str)):
+                feedback.append("The LLM critic returned an invalid review.")
+            elif not review["approved"]:
+                feedback.append("The LLM critic requested an evidence review.")
+        except Exception:
+            feedback.append("The LLM critic was unavailable.")
     revised = bool(feedback)
+    status = "passed"
     emit("Critic Agent", "challenge" if revised else "approve", " ".join(feedback) if revised else "Evidence checks passed.")
     if revised:
+        status = "fallback"
         if use_llm:
             try:
                 candidate = turn("reasoner", {**context, "feedback": feedback,
                     "instruction": "Revise once using only allowed claims and required limitations."}, PROPOSAL_SCHEMA)
                 if not check(candidate):
                     proposal = candidate
+                    status = "revised"
                     emit("Coordinator", "revise", "Accepted one revised proposal after evidence checks.")
                 else:
                     proposal = fallback
@@ -264,8 +272,10 @@ def investigate(rows: list[dict[str, Any]], site: str, start: str, end: str,
                 emit("Coordinator", "revise", "Revision unavailable; used verified baseline.")
         else:
             proposal = fallback
+    # Only the order of verified claims may come from the proposal.
+    proposal = {**fallback, "claims": proposal["claims"]}
     emit("Report Agent", "publish", proposal["summary"])
     return {"mode": "llm" if use_llm else "demo", "site": site, **proposal,
-            "evidence": evidence, "trace": trace, "revised": revised,
+            "evidence": evidence, "trace": trace, "revised": revised, "guardrail_status": status,
             "claim_evidence": {claim: claim_evidence[claim] for claim in proposal["claims"]},
             "metrics": metrics()}

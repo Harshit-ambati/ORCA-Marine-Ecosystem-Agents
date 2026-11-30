@@ -1,0 +1,7 @@
+[
+  {"id":"cheeca-satellite-only","dataset":"cheeca-rocks","station":"cheeca_rocks","site":"Cheeca Rocks","start":"2023-07-24","end":"2023-07-25","expected_risk":"moderate","observation":"missing","rows":2,"peak":[7.7271,"2023-07-25"],"alert":[3,"2023-07-24"],"field_dates":[]},
+  {"id":"cheeca-field-match","dataset":"cheeca-rocks","station":"cheeca_rocks","site":"Cheeca Rocks","start":"2023-07-31","end":"2023-08-01","expected_risk":"high","observation":"positive","rows":4,"peak":[9.3329,"2023-08-01"],"alert":[4,"2023-07-31"],"field_dates":["2023-07-31","2023-08-01"]},
+  {"id":"cheeca-next-season","dataset":"cheeca-rocks","station":"cheeca_rocks","site":"Cheeca Rocks","start":"2024-07-29","end":"2024-08-03","expected_risk":"low","observation":"missing","rows":6,"peak":[3.2914,"2024-08-03"],"alert":[2,"2024-07-29"],"field_dates":[]},
+  {"id":"southeast-early-july","dataset":"southeast-florida","station":"southeast_florida","site":"Southeast Florida","start":"2023-07-01","end":"2023-07-05","expected_risk":"low","observation":"missing","rows":5,"peak":[0.5443,"2023-07-05"],"alert":[2,"2023-07-03"],"field_dates":[]},
+  {"id":"southeast-same-dates","dataset":"southeast-florida","station":"southeast_florida","site":"Southeast Florida","start":"2023-07-31","end":"2023-08-01","expected_risk":"moderate","observation":"missing","rows":2,"peak":[7.4457,"2023-08-01"],"alert":[3,"2023-07-31"],"field_dates":[]}
+]

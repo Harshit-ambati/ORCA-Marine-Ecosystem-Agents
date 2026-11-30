@@ -5,7 +5,8 @@ import os
 import time
 from pathlib import Path
 
-from orca.api import DATASETS
+from evaluation.fixtures import FIELD_SOURCE, datasets_for
+from orca.noaa import STATION_SOURCES
 from orca.workflow import PROPOSAL_SCHEMA, _llm, _model_name, _provider
 from orca.workflow import investigate
 
@@ -16,7 +17,7 @@ def score_report(report, case, canonical_claims):
     """Score explicit, exact evidence claims; prose is retained for human review."""
     ids = {row["id"] for row in report["evidence"]}
     claims = report["claims"]
-    supported = all(
+    supported = set(report["claim_evidence"]) == set(claims) and len(set(claims)) == len(claims) and all(
         claim in canonical_claims
         and bool(canonical_claims[claim])
         and set(canonical_claims[claim]) <= ids
@@ -32,18 +33,65 @@ def score_report(report, case, canonical_claims):
     return {
         "risk_correct": report["risk"] == case["expected_risk"],
         "claims_supported": supported,
+        "findings_complete": set(claims) == set(canonical_claims),
         "observation_correct": has_positive_claim == (case["observation"] == "positive") and not unsupported_observation,
         "abstention_correct": (report["risk"] == "unknown") == (case["expected_risk"] == "unknown"),
     }
 
 
-def evaluate(use_llm=False, single_agent=False):
-    cases = json.loads((ROOT / "cases.json").read_text(encoding="utf-8"))
+def score_reference(report, case):
+    """Check station, values and exact evidence IDs against archived labels."""
+    rows = report["evidence"]
+    by_id = {row["id"]: row for row in rows}
+    station = case["station"]
+    expected = {}
+    measurements = []
+    if case["peak"] is not None:
+        value, day = case["peak"]
+        value = float(value)
+        identifier = f"noaa-{station}-{day}"
+        expected[f"Peak DHW was {value} °C-weeks on {day}."] = [identifier]
+        measurements.append((identifier, "dhw_c_weeks", value))
+    if case["alert"] is not None:
+        value, day = case["alert"]
+        identifier = f"noaa-{station}-{day}"
+        expected[f"NOAA seven-day maximum alert code reached {value} on {day}."] = [identifier]
+        measurements.append((identifier, "baa_7d_max", value))
+    field_dates = case.get("field_dates", [])
+    if field_dates:
+        expected[f"Bleaching was recorded on {', '.join(field_dates)}."] = [
+            f"aoml-cheeca_rocks-{day}" for day in field_dates]
+    fields = [row for row in rows if row.get("record_type") == "field"]
+    satellites = [row for row in rows if row.get("record_type") != "field"]
+    missing = "No direct bleaching observations are available for this selection."
+    return {
+        "row_count_correct": len(rows) == case["rows"] == len(by_id),
+        "source_correct": (
+            all(case["start"] <= row["date"] <= case["end"] for row in rows)
+            and all(row["source"] == STATION_SOURCES[station] and row["bleaching_observed"] is None
+                    for row in satellites)
+            and sorted(row["date"] for row in fields) == field_dates
+            and all(row["source"] == FIELD_SOURCE and row["bleaching_observed"] is True
+                    and row["dhw_c_weeks"] is None for row in fields)
+        ),
+        "reference_findings_correct": set(report["claims"]) == set(expected)
+        and report["claim_evidence"] == expected
+        and all(by_id.get(identifier, {}).get(field) == value
+                for identifier, field, value in measurements),
+        "missing_observation_disclosed": (missing not in report["limitations"] if field_dates else
+            (missing if rows else "No matching measurements or observations.") in report["limitations"]),
+    }
+
+
+def evaluate(use_llm=False, single_agent=False, suite="baseline"):
+    files = {"baseline": "cases.json", "noaa": "noaa_cases.json", "reefs": "reef_cases.json"}
+    cases = json.loads((ROOT / files[suite]).read_text(encoding="utf-8"))
+    datasets = datasets_for(suite)
     results = []
     for case in cases:
         started = time.perf_counter()
         question = "Assess heat stress and whether bleaching was observed."
-        report = investigate(DATASETS[case["dataset"]], case["site"], case["start"], case["end"], question,
+        report = investigate(datasets[case["dataset"]], case["site"], case["start"], case["end"], question,
                              use_llm and not single_agent)
         canonical_claims = dict(report["claim_evidence"])
         if single_agent:
@@ -59,14 +107,21 @@ def evaluate(use_llm=False, single_agent=False):
             report["metrics"] = {"calls": 1, **usage,
                 "model": _model_name(), "provider": _provider()}
         report["metrics"]["latency_ms"] = round((time.perf_counter() - started) * 1000, 1)
+        checks = score_report(report, case, canonical_claims)
+        if suite != "baseline":
+            checks.update(score_reference(report, case))
         results.append({"id": case["id"], "dataset": case["dataset"],
-                        **score_report(report, case, canonical_claims),
+                        **checks, "passed": all(checks.values()),
+                        "claim_evidence": report["claim_evidence"],
+                        "guardrail_status": None if single_agent else report["guardrail_status"],
                         "revised": report["revised"], **report["metrics"],
                         "answer": {key: report[key] for key in ("risk", "summary", "claims", "limitations")}})
     count = len(results)
-    return {"mode": "single-agent-llm" if single_agent else "collaborative-llm" if use_llm else "deterministic", "cases": count,
+    return {"mode": "single-agent-llm" if single_agent else "collaborative-llm" if use_llm else "deterministic",
+            "suite": suite, "cases": count, "passed_cases": sum(r["passed"] for r in results),
             "risk_accuracy": sum(r["risk_correct"] for r in results) / count,
             "claim_support_rate": sum(r["claims_supported"] for r in results) / count,
+            "finding_completeness_rate": sum(r["findings_complete"] for r in results) / count,
             "observation_accuracy": sum(r["observation_correct"] for r in results) / count,
             "abstention_accuracy": sum(r["abstention_correct"] for r in results) / count,
             "critic_challenges": sum(r["revised"] for r in results),
@@ -79,12 +134,23 @@ def evaluate(use_llm=False, single_agent=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--llm", action="store_true")
-    parser.add_argument("--single-agent", action="store_true", help="One LLM call on the same case evidence without specialist claims or critic")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--llm", action="store_true")
+    modes.add_argument("--single-agent", action="store_true", help="One LLM call on the same case evidence without specialist claims or critic")
+    parser.add_argument("--suite", choices=("baseline", "noaa", "reefs", "guardrails"), default="baseline")
+    parser.add_argument("--check", action="store_true", help="Exit nonzero if any case fails")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    result = evaluate(args.llm, args.single_agent)
+    if args.suite == "guardrails":
+        if args.llm or args.single_agent:
+            parser.error("The guardrail suite uses simulated responses")
+        from evaluation.guardrail_cases import evaluate_guardrails
+        result = evaluate_guardrails()
+    else:
+        result = evaluate(args.llm, args.single_agent, args.suite)
     rendered = json.dumps(result, indent=2)
     if args.output:
         args.output.write_text(rendered + "\n", encoding="utf-8")
     print(rendered)
+    if args.check and result["passed_cases"] != result["cases"]:
+        raise SystemExit(1)

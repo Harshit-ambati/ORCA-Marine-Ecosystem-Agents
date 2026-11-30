@@ -1,0 +1,232 @@
+{
+  "mode": "deterministic",
+  "suite": "reefs",
+  "cases": 5,
+  "passed_cases": 5,
+  "risk_accuracy": 1.0,
+  "claim_support_rate": 1.0,
+  "finding_completeness_rate": 1.0,
+  "observation_accuracy": 1.0,
+  "abstention_accuracy": 1.0,
+  "critic_challenges": 0,
+  "total_calls": 0,
+  "total_input_tokens": 0,
+  "total_output_tokens": 0,
+  "mean_latency_ms": 0.0,
+  "details": [
+    {
+      "id": "cheeca-satellite-only",
+      "dataset": "cheeca-rocks",
+      "risk_correct": true,
+      "claims_supported": true,
+      "findings_complete": true,
+      "observation_correct": true,
+      "abstention_correct": true,
+      "row_count_correct": true,
+      "source_correct": true,
+      "reference_findings_correct": true,
+      "missing_observation_disclosed": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 7.7271 \u00b0C-weeks on 2023-07-25.": [
+          "noaa-cheeca_rocks-2023-07-25"
+        ],
+        "NOAA seven-day maximum alert code reached 3 on 2023-07-24.": [
+          "noaa-cheeca_rocks-2023-07-24"
+        ]
+      },
+      "guardrail_status": "passed",
+      "revised": false,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.1,
+      "model": null,
+      "provider": null,
+      "answer": {
+        "risk": "moderate",
+        "summary": "The selected records indicate moderate heat-stress category at Cheeca Rocks.",
+        "claims": [
+          "Peak DHW was 7.7271 \u00b0C-weeks on 2023-07-25.",
+          "NOAA seven-day maximum alert code reached 3 on 2023-07-24."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "The NOAA 5 km satellite pixel represents an area around the reef. Field observations describe the surveyed site and dates."
+        ]
+      }
+    },
+    {
+      "id": "cheeca-field-match",
+      "dataset": "cheeca-rocks",
+      "risk_correct": true,
+      "claims_supported": true,
+      "findings_complete": true,
+      "observation_correct": true,
+      "abstention_correct": true,
+      "row_count_correct": true,
+      "source_correct": true,
+      "reference_findings_correct": true,
+      "missing_observation_disclosed": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 9.3329 \u00b0C-weeks on 2023-08-01.": [
+          "noaa-cheeca_rocks-2023-08-01"
+        ],
+        "Bleaching was recorded on 2023-07-31, 2023-08-01.": [
+          "aoml-cheeca_rocks-2023-07-31",
+          "aoml-cheeca_rocks-2023-08-01"
+        ],
+        "NOAA seven-day maximum alert code reached 4 on 2023-07-31.": [
+          "noaa-cheeca_rocks-2023-07-31"
+        ]
+      },
+      "guardrail_status": "passed",
+      "revised": false,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.1,
+      "model": null,
+      "provider": null,
+      "answer": {
+        "risk": "high",
+        "summary": "The selected records indicate high heat-stress category at Cheeca Rocks.",
+        "claims": [
+          "Peak DHW was 9.3329 \u00b0C-weeks on 2023-08-01.",
+          "Bleaching was recorded on 2023-07-31, 2023-08-01.",
+          "NOAA seven-day maximum alert code reached 4 on 2023-07-31."
+        ],
+        "limitations": [
+          "The NOAA 5 km satellite pixel represents an area around the reef. Field observations describe the surveyed site and dates."
+        ]
+      }
+    },
+    {
+      "id": "cheeca-next-season",
+      "dataset": "cheeca-rocks",
+      "risk_correct": true,
+      "claims_supported": true,
+      "findings_complete": true,
+      "observation_correct": true,
+      "abstention_correct": true,
+      "row_count_correct": true,
+      "source_correct": true,
+      "reference_findings_correct": true,
+      "missing_observation_disclosed": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 3.2914 \u00b0C-weeks on 2024-08-03.": [
+          "noaa-cheeca_rocks-2024-08-03"
+        ],
+        "NOAA seven-day maximum alert code reached 2 on 2024-07-29.": [
+          "noaa-cheeca_rocks-2024-07-29"
+        ]
+      },
+      "guardrail_status": "passed",
+      "revised": false,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "model": null,
+      "provider": null,
+      "answer": {
+        "risk": "low",
+        "summary": "The selected records indicate low heat-stress category at Cheeca Rocks.",
+        "claims": [
+          "Peak DHW was 3.2914 \u00b0C-weeks on 2024-08-03.",
+          "NOAA seven-day maximum alert code reached 2 on 2024-07-29."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "The NOAA 5 km satellite pixel represents an area around the reef. Field observations describe the surveyed site and dates."
+        ]
+      }
+    },
+    {
+      "id": "southeast-early-july",
+      "dataset": "southeast-florida",
+      "risk_correct": true,
+      "claims_supported": true,
+      "findings_complete": true,
+      "observation_correct": true,
+      "abstention_correct": true,
+      "row_count_correct": true,
+      "source_correct": true,
+      "reference_findings_correct": true,
+      "missing_observation_disclosed": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 0.5443 \u00b0C-weeks on 2023-07-05.": [
+          "noaa-southeast_florida-2023-07-05"
+        ],
+        "NOAA seven-day maximum alert code reached 2 on 2023-07-03.": [
+          "noaa-southeast_florida-2023-07-03"
+        ]
+      },
+      "guardrail_status": "passed",
+      "revised": false,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "model": null,
+      "provider": null,
+      "answer": {
+        "risk": "low",
+        "summary": "The selected records indicate low heat-stress category at Southeast Florida.",
+        "claims": [
+          "Peak DHW was 0.5443 \u00b0C-weeks on 2023-07-05.",
+          "NOAA seven-day maximum alert code reached 2 on 2023-07-03."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "NOAA virtual station values summarize a region; satellite heat stress does not establish observed bleaching."
+        ]
+      }
+    },
+    {
+      "id": "southeast-same-dates",
+      "dataset": "southeast-florida",
+      "risk_correct": true,
+      "claims_supported": true,
+      "findings_complete": true,
+      "observation_correct": true,
+      "abstention_correct": true,
+      "row_count_correct": true,
+      "source_correct": true,
+      "reference_findings_correct": true,
+      "missing_observation_disclosed": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 7.4457 \u00b0C-weeks on 2023-08-01.": [
+          "noaa-southeast_florida-2023-08-01"
+        ],
+        "NOAA seven-day maximum alert code reached 3 on 2023-07-31.": [
+          "noaa-southeast_florida-2023-07-31"
+        ]
+      },
+      "guardrail_status": "passed",
+      "revised": false,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "model": null,
+      "provider": null,
+      "answer": {
+        "risk": "moderate",
+        "summary": "The selected records indicate moderate heat-stress category at Southeast Florida.",
+        "claims": [
+          "Peak DHW was 7.4457 \u00b0C-weeks on 2023-08-01.",
+          "NOAA seven-day maximum alert code reached 3 on 2023-07-31."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "NOAA virtual station values summarize a region; satellite heat stress does not establish observed bleaching."
+        ]
+      }
+    }
+  ]
+}
