@@ -41,18 +41,28 @@
             <div class="panel-top"><span>01 / CONFIGURATION</span><span class="panel-glyph" aria-hidden="true">⌁</span></div>
             <div class="panel-content">
               <h3 id="setup-title">Investigation parameters</h3>
-              <p class="panel-intro">Start with a sample, review the NOAA excerpt, or import your own records.</p>
+              <p class="panel-intro">Start with a sample, select a NOAA site, or import your own records.</p>
               <fieldset class="source-field"><legend>DATA SOURCE</legend><div class="source-grid">
                 <button type="button" id="sample" class="source active" aria-pressed="true"><span class="source-number">01</span><strong>Sample</strong><small>Synthetic dataset</small></button>
                 <button type="button" id="offline" class="source" aria-pressed="false"><span class="source-number">02</span><strong>NOAA case</strong><small>Offline excerpt</small></button>
                 <button type="button" id="live" class="source" aria-pressed="false"><span class="source-number">03</span><strong>Live NOAA</strong><small>Selected dates</small></button>
               </div></fieldset>
+              <div class="field-grid"><div class="full">
+                <label for="noaa-station">NOAA STATION</label>
+                <select id="noaa-station">
+                  <option value="florida_keys" data-dataset="noaa-offline">Florida Keys</option>
+                  <option value="cheeca_rocks" data-dataset="cheeca-rocks">Cheeca Rocks</option>
+                  <option value="southeast_florida" data-dataset="southeast-florida">Southeast Florida</option>
+                </select>
+              </div></div>
               <p id="dataset-note" class="dataset-note">Loading sample data…</p>
               <label for="file" class="upload"><span class="upload-arrow" aria-hidden="true">↥</span><span><strong>Import a CSV dataset</strong><small>UTF-8 / up to 2 MB / session storage</small></span><span class="upload-action">BROWSE ↗</span></label><input id="file" class="visually-hidden" type="file" accept=".csv,text/csv">
               <div class="field-grid"><div class="full"><label for="site">REEF SITE</label><select id="site" required></select></div><div><label for="start">START DATE</label><input id="start" type="date" required></div><div><label for="end">END DATE</label><input id="end" type="date" required></div></div>
               <label for="question" class="field-label">RESEARCH QUESTION</label><textarea id="question" rows="3" maxlength="500">What do the available records tell us about bleaching risk during this period?</textarea>
               <label class="mode-switch"><input id="llm" type="checkbox"><span class="switch-track" aria-hidden="true"></span><span><strong>LLM reasoning & critique</strong><small>Optional. Requires a valid server-side API key.</small></span></label>
               <button id="run" class="run-button" type="button"><span>RUN INVESTIGATION</span><span aria-hidden="true">↗</span></button>
+              <label class="mode-switch"><input id="background-run" type="checkbox"><span class="switch-track" aria-hidden="true"></span><span><strong>Run in background</strong><small>Requires an ORCA worker. Keep the report link to return later.</small></span></label>
+              <a id="saved-run" class="text-link" hidden>Open saved investigation</a>
               <p id="status" class="status-message" role="status" aria-live="polite"></p>
             </div>
           </section>
@@ -60,6 +70,15 @@
           <section class="output-panel" aria-labelledby="results-title">
             <div class="panel-top"><span>02 / ANALYSIS OUTPUT</span><span id="output-state" class="output-state">AWAITING INPUT</span></div>
             <div id="empty" class="empty-state"><div class="empty-mark" aria-hidden="true"><span>◇</span><i></i></div><p class="empty-index">NO ACTIVE INVESTIGATION / 000</p><h3 id="results-title">Evidence first.<br>Answers second.</h3><p>Set your parameters and run the investigation. The reviewed finding, agent trace, and source records will appear here.</p><div class="empty-footer"><span>INPUT → AGENTS → REVIEW → REPORT</span><span>ORCA / SYSTEM IDLE</span></div></div>
+            <section id="live-progress" class="live-progress" aria-label="Investigation progress" hidden>
+              <div class="progress-topline"><span class="progress-pulse" aria-hidden="true"></span> INVESTIGATION IN PROGRESS <span id="progress-count">00 STEPS</span></div>
+              <div class="progress-center">
+                <div class="agent-orbit" aria-hidden="true"><span class="orbit-track orbit-one"></span><span class="orbit-track orbit-two"></span><span class="orbit-track orbit-three"></span><span class="orbit-core"><span class="core-mark"></span></span></div>
+                <h3 id="progress-heading">Agents at work</h3>
+                <p id="progress-active" class="progress-active" role="status" aria-live="polite">Checking the selected evidence.</p>
+              </div>
+              <div class="progress-history"><span class="progress-history-title">ACTIVITY / RECENT</span><ol id="progress-steps" class="progress-steps" aria-label="Recent agent activity"></ol></div>
+            </section>
             <div id="report" hidden>
               <div class="report-main"><div class="report-flags"><span id="risk" class="risk"></span><span id="mode" class="mode"></span><button id="export-report" class="export-button" type="button">DOWNLOAD REPORT ↓</button></div><p class="report-label">REVIEWED FINDING / 001</p><h3 id="summary"></h3><p id="site-title" class="report-site"></p></div>
               <div class="report-grid"><section><h4>SUPPORTED FINDINGS</h4><ul id="claims"></ul></section><section><h4>LIMITATIONS</h4><ul id="limitations"></ul></section></div>
@@ -72,7 +91,7 @@
               <div class="metrics-strip"><span>RUN METRICS</span><span id="metrics"></span></div>
               <section class="specialist-section" aria-labelledby="specialist-title"><div class="output-section-head"><div><span>TASK ALLOCATION / 03</span><h3 id="specialist-title">Specialist assignments</h3></div><span id="assignment-count"></span></div><div id="specialist-outputs" class="specialist-outputs"></div></section>
               <div class="output-section-head"><div><span>PROCESS LOG / 02</span><h3>Agent collaboration</h3></div><span id="review-tag" class="review-tag"></span></div><ol id="trace" class="trace"></ol>
-              <div class="output-section-head records-head"><div><span>EVIDENCE LOG / 03</span><h3>Source records</h3></div><span>VALUES SUPPLIED TO AGENTS</span></div>
+              <div id="source-records" class="output-section-head records-head"><div><span>EVIDENCE LOG / 03</span><h3>Source records</h3></div><span>RECORDS USED IN THE ASSESSMENT</span></div>
               <div class="table-scroll"><table><thead><tr><th>DATE</th><th>SST °C</th><th>ANOMALY °C</th><th>DHW</th><th>OBSERVED</th><th>SOURCE / ID</th></tr></thead><tbody id="evidence"></tbody></table></div>
             </div>
           </section>

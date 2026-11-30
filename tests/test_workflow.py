@@ -54,7 +54,7 @@ class WorkflowTests(unittest.TestCase):
                  "risk": "high", "claims": ["Bleaching was observed."],
                  "limitations": ["No direct bleaching observations are available for this selection.",
                                  "The selected dataset is synthetic demonstration data, not a real reef assessment."]}
-        def fake_turn(role, *_):
+        def fake_turn(role, prompt, _schema):
             if role == "coordinator":
                 return {"tasks": ["ocean", "biodiversity"]}
             if role in ("ocean", "biodiversity", "provenance"):
@@ -71,14 +71,14 @@ class WorkflowTests(unittest.TestCase):
         self.assertTrue(any(step["action"] == "challenge" for step in result["trace"]))
 
     def test_specialist_requests_source_review(self):
-        def fake_turn(role, *_):
+        def fake_turn(role, prompt, _schema):
             if role == "coordinator":
                 return {"tasks": ["ocean"]}
             if role in ("ocean", "provenance"):
                 return {"selected_claims": [], "request_source_review": role == "ocean"}
             if role == "critic":
                 return {"approved": True, "feedback": "OK"}
-            return {"summary": "Heat stress is high.", "risk": "high", "claims": [],
+            return {"summary": "Heat stress is high.", "risk": "high", "claims": prompt["allowed_claims"],
                     "limitations": ["No direct bleaching observations are available for this selection.",
                                     "The selected dataset is synthetic demonstration data, not a real reef assessment."]}
 
@@ -91,7 +91,7 @@ class WorkflowTests(unittest.TestCase):
     def test_graph_runs_one_critic_revision(self):
         reasoner_calls = []
 
-        def fake_turn(role, *_):
+        def fake_turn(role, prompt, _schema):
             if role == "coordinator":
                 return {"tasks": ["ocean"]}
             if role in ("ocean", "biodiversity", "provenance"):
@@ -100,7 +100,8 @@ class WorkflowTests(unittest.TestCase):
                 return {"approved": True, "feedback": "OK"}
             reasoner_calls.append(role)
             return {"summary": "Confirmed bleaching occurred." if len(reasoner_calls) == 1 else "Heat stress was high.",
-                    "risk": "high", "claims": [], "limitations": [
+                    "risk": "low" if len(reasoner_calls) == 1 else "high",
+                    "claims": prompt["allowed_claims"], "limitations": [
                         "No direct bleaching observations are available for this selection.",
                         "The selected dataset is synthetic demonstration data, not a real reef assessment."]}
 
@@ -108,7 +109,8 @@ class WorkflowTests(unittest.TestCase):
              patch("orca.workflow._llm", side_effect=fake_turn):
             result = investigate(SAMPLE, "Example Reef A", "2026-06-01", "2026-07-15", "How did thermal stress change?", True)
         self.assertEqual(reasoner_calls, ["reasoner", "reasoner"])
-        self.assertEqual(result["summary"], "Heat stress was high.")
+        self.assertEqual(result["summary"], "The selected records indicate high heat-stress category at Example Reef A.")
+        self.assertEqual(result["guardrail_status"], "revised")
         self.assertEqual(sum(step["action"] == "revise" for step in result["trace"]), 1)
 
 

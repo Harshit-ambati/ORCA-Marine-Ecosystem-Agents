@@ -1,295 +1,715 @@
 {
   "mode": "deterministic",
+  "suite": "baseline",
   "cases": 20,
+  "passed_cases": 20,
   "risk_accuracy": 1.0,
   "claim_support_rate": 1.0,
+  "finding_completeness_rate": 1.0,
   "observation_accuracy": 1.0,
   "abstention_accuracy": 1.0,
   "critic_challenges": 0,
+  "fallback_cases": 0,
+  "total_prompt_bytes": 0,
   "total_calls": 0,
   "total_input_tokens": 0,
   "total_output_tokens": 0,
-  "mean_latency_ms": 0.0,
+  "mean_latency_ms": 277.4,
   "details": [
     {
       "id": "a1",
+      "dataset": "sample",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 0.5 \u00b0C-weeks on 2026-06-01.": [
+          "row-2"
+        ]
+      },
+      "guardrail_status": "passed",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.2,
+      "prompt_bytes": 0,
+      "latency_ms": 4325.2,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "low",
+        "summary": "The selected records indicate low heat-stress category at Example Reef A.",
+        "claims": [
+          "Peak DHW was 0.5 \u00b0C-weeks on 2026-06-01."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "The selected dataset is synthetic demonstration data, not a real reef assessment."
+        ]
+      }
     },
     {
       "id": "a2",
+      "dataset": "sample",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 3.0 \u00b0C-weeks on 2026-06-15.": [
+          "row-3"
+        ]
+      },
+      "guardrail_status": "passed",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.1,
+      "prompt_bytes": 0,
+      "latency_ms": 70.7,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "low",
+        "summary": "The selected records indicate low heat-stress category at Example Reef A.",
+        "claims": [
+          "Peak DHW was 3.0 \u00b0C-weeks on 2026-06-15."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "The selected dataset is synthetic demonstration data, not a real reef assessment."
+        ]
+      }
     },
     {
       "id": "a3",
+      "dataset": "sample",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 5.2 \u00b0C-weeks on 2026-07-01.": [
+          "row-4"
+        ]
+      },
+      "guardrail_status": "passed",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.0,
+      "prompt_bytes": 0,
+      "latency_ms": 67.0,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "moderate",
+        "summary": "The selected records indicate moderate heat-stress category at Example Reef A.",
+        "claims": [
+          "Peak DHW was 5.2 \u00b0C-weeks on 2026-07-01."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "The selected dataset is synthetic demonstration data, not a real reef assessment."
+        ]
+      }
     },
     {
       "id": "a4",
+      "dataset": "sample",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 8.4 \u00b0C-weeks on 2026-07-15.": [
+          "row-5"
+        ]
+      },
+      "guardrail_status": "passed",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.0,
+      "prompt_bytes": 0,
+      "latency_ms": 76.7,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "high",
+        "summary": "The selected records indicate high heat-stress category at Example Reef A.",
+        "claims": [
+          "Peak DHW was 8.4 \u00b0C-weeks on 2026-07-15."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "The selected dataset is synthetic demonstration data, not a real reef assessment."
+        ]
+      }
     },
     {
       "id": "a5",
+      "dataset": "sample",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 8.4 \u00b0C-weeks on 2026-07-15.": [
+          "row-5"
+        ]
+      },
+      "guardrail_status": "passed",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.0,
+      "prompt_bytes": 0,
+      "latency_ms": 66.1,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "high",
+        "summary": "The selected records indicate high heat-stress category at Example Reef A.",
+        "claims": [
+          "Peak DHW was 8.4 \u00b0C-weeks on 2026-07-15."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "The selected dataset is synthetic demonstration data, not a real reef assessment."
+        ]
+      }
     },
     {
       "id": "a6",
+      "dataset": "sample",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {},
+      "guardrail_status": "abstained",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.0,
+      "prompt_bytes": 0,
+      "latency_ms": 53.6,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "unknown",
+        "summary": "Insufficient data for this site and period.",
+        "claims": [],
+        "limitations": [
+          "No matching measurements or observations."
+        ]
+      }
     },
     {
       "id": "b1",
+      "dataset": "sample",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 0.0 \u00b0C-weeks on 2026-06-01.": [
+          "row-6"
+        ]
+      },
+      "guardrail_status": "passed",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.0,
+      "prompt_bytes": 0,
+      "latency_ms": 57.6,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "low",
+        "summary": "The selected records indicate low heat-stress category at Example Reef B.",
+        "claims": [
+          "Peak DHW was 0.0 \u00b0C-weeks on 2026-06-01."
+        ],
+        "limitations": [
+          "The selected dataset is synthetic demonstration data, not a real reef assessment."
+        ]
+      }
     },
     {
       "id": "b2",
+      "dataset": "sample",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 0.3 \u00b0C-weeks on 2026-07-15.": [
+          "row-9"
+        ]
+      },
+      "guardrail_status": "passed",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.1,
+      "prompt_bytes": 0,
+      "latency_ms": 59.8,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "low",
+        "summary": "The selected records indicate low heat-stress category at Example Reef B.",
+        "claims": [
+          "Peak DHW was 0.3 \u00b0C-weeks on 2026-07-15."
+        ],
+        "limitations": [
+          "The selected dataset is synthetic demonstration data, not a real reef assessment."
+        ]
+      }
     },
     {
       "id": "b3",
+      "dataset": "sample",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 0.3 \u00b0C-weeks on 2026-07-15.": [
+          "row-9"
+        ]
+      },
+      "guardrail_status": "passed",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.0,
+      "prompt_bytes": 0,
+      "latency_ms": 70.8,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "low",
+        "summary": "The selected records indicate low heat-stress category at Example Reef B.",
+        "claims": [
+          "Peak DHW was 0.3 \u00b0C-weeks on 2026-07-15."
+        ],
+        "limitations": [
+          "The selected dataset is synthetic demonstration data, not a real reef assessment."
+        ]
+      }
     },
     {
       "id": "b4",
+      "dataset": "sample",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {},
+      "guardrail_status": "abstained",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.0,
+      "prompt_bytes": 0,
+      "latency_ms": 54.3,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "unknown",
+        "summary": "Insufficient data for this site and period.",
+        "claims": [],
+        "limitations": [
+          "No matching measurements or observations."
+        ]
+      }
     },
     {
       "id": "c1",
+      "dataset": "sample",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 2.1 \u00b0C-weeks on 2026-06-01.": [
+          "row-10"
+        ]
+      },
+      "guardrail_status": "passed",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.0,
+      "prompt_bytes": 0,
+      "latency_ms": 65.8,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "low",
+        "summary": "The selected records indicate low heat-stress category at Example Reef C.",
+        "claims": [
+          "Peak DHW was 2.1 \u00b0C-weeks on 2026-06-01."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "The selected dataset is synthetic demonstration data, not a real reef assessment."
+        ]
+      }
     },
     {
       "id": "c2",
+      "dataset": "sample",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 4.7 \u00b0C-weeks on 2026-06-15.": [
+          "row-11"
+        ],
+        "Bleaching was recorded on 2026-06-15.": [
+          "row-11"
+        ]
+      },
+      "guardrail_status": "passed",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.0,
+      "prompt_bytes": 0,
+      "latency_ms": 57.3,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "moderate",
+        "summary": "The selected records indicate moderate heat-stress category at Example Reef C.",
+        "claims": [
+          "Peak DHW was 4.7 \u00b0C-weeks on 2026-06-15.",
+          "Bleaching was recorded on 2026-06-15."
+        ],
+        "limitations": [
+          "The selected dataset is synthetic demonstration data, not a real reef assessment."
+        ]
+      }
     },
     {
       "id": "c3",
+      "dataset": "sample",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 6.0 \u00b0C-weeks on 2026-07-01.": [
+          "row-12"
+        ],
+        "Bleaching was recorded on 2026-07-01.": [
+          "row-12"
+        ]
+      },
+      "guardrail_status": "passed",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.0,
+      "prompt_bytes": 0,
+      "latency_ms": 57.7,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "moderate",
+        "summary": "The selected records indicate moderate heat-stress category at Example Reef C.",
+        "claims": [
+          "Peak DHW was 6.0 \u00b0C-weeks on 2026-07-01.",
+          "Bleaching was recorded on 2026-07-01."
+        ],
+        "limitations": [
+          "The selected dataset is synthetic demonstration data, not a real reef assessment."
+        ]
+      }
     },
     {
       "id": "c4",
+      "dataset": "sample",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 6.0 \u00b0C-weeks on 2026-07-01.": [
+          "row-12"
+        ],
+        "Bleaching was recorded on 2026-06-15, 2026-07-01.": [
+          "row-11",
+          "row-12"
+        ]
+      },
+      "guardrail_status": "passed",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.0,
+      "prompt_bytes": 0,
+      "latency_ms": 69.7,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "moderate",
+        "summary": "The selected records indicate moderate heat-stress category at Example Reef C.",
+        "claims": [
+          "Peak DHW was 6.0 \u00b0C-weeks on 2026-07-01.",
+          "Bleaching was recorded on 2026-06-15, 2026-07-01."
+        ],
+        "limitations": [
+          "The selected dataset is synthetic demonstration data, not a real reef assessment."
+        ]
+      }
     },
     {
       "id": "c5",
+      "dataset": "sample",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {},
+      "guardrail_status": "abstained",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.0,
+      "prompt_bytes": 0,
+      "latency_ms": 58.4,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "unknown",
+        "summary": "Insufficient data for this site and period.",
+        "claims": [],
+        "limitations": [
+          "No matching measurements or observations."
+        ]
+      }
     },
     {
       "id": "n1",
+      "dataset": "noaa-offline",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 16.3614 \u00b0C-weeks on 2023-08-10.": [
+          "noaa-florida_keys-2023-08-10"
+        ],
+        "NOAA seven-day maximum alert code reached 6 on 2023-08-10.": [
+          "noaa-florida_keys-2023-08-10"
+        ]
+      },
+      "guardrail_status": "passed",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.0,
+      "prompt_bytes": 0,
+      "latency_ms": 76.4,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "high",
+        "summary": "The selected records indicate high heat-stress category at Florida Keys.",
+        "claims": [
+          "Peak DHW was 16.3614 \u00b0C-weeks on 2023-08-10.",
+          "NOAA seven-day maximum alert code reached 6 on 2023-08-10."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "NOAA virtual station values summarize a region; satellite heat stress does not establish observed bleaching."
+        ]
+      }
     },
     {
       "id": "n2",
+      "dataset": "noaa-offline",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 18.3257 \u00b0C-weeks on 2023-08-15.": [
+          "noaa-florida_keys-2023-08-15"
+        ],
+        "NOAA seven-day maximum alert code reached 6 on 2023-08-15.": [
+          "noaa-florida_keys-2023-08-15"
+        ]
+      },
+      "guardrail_status": "passed",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.0,
+      "prompt_bytes": 0,
+      "latency_ms": 83.6,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "high",
+        "summary": "The selected records indicate high heat-stress category at Florida Keys.",
+        "claims": [
+          "Peak DHW was 18.3257 \u00b0C-weeks on 2023-08-15.",
+          "NOAA seven-day maximum alert code reached 6 on 2023-08-15."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "NOAA virtual station values summarize a region; satellite heat stress does not establish observed bleaching."
+        ]
+      }
     },
     {
       "id": "n3",
+      "dataset": "noaa-offline",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 20.0371 \u00b0C-weeks on 2023-08-21.": [
+          "noaa-florida_keys-2023-08-21"
+        ],
+        "NOAA seven-day maximum alert code reached 7 on 2023-08-21.": [
+          "noaa-florida_keys-2023-08-21"
+        ]
+      },
+      "guardrail_status": "passed",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.0,
+      "prompt_bytes": 0,
+      "latency_ms": 63.1,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "high",
+        "summary": "The selected records indicate high heat-stress category at Florida Keys.",
+        "claims": [
+          "Peak DHW was 20.0371 \u00b0C-weeks on 2023-08-21.",
+          "NOAA seven-day maximum alert code reached 7 on 2023-08-21."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "NOAA virtual station values summarize a region; satellite heat stress does not establish observed bleaching."
+        ]
+      }
     },
     {
       "id": "n4",
+      "dataset": "noaa-offline",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 20.0371 \u00b0C-weeks on 2023-08-21.": [
+          "noaa-florida_keys-2023-08-21"
+        ],
+        "NOAA seven-day maximum alert code reached 7 on 2023-08-21.": [
+          "noaa-florida_keys-2023-08-21"
+        ]
+      },
+      "guardrail_status": "passed",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.1,
+      "prompt_bytes": 0,
+      "latency_ms": 67.5,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "high",
+        "summary": "The selected records indicate high heat-stress category at Florida Keys.",
+        "claims": [
+          "Peak DHW was 20.0371 \u00b0C-weeks on 2023-08-21.",
+          "NOAA seven-day maximum alert code reached 7 on 2023-08-21."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "NOAA virtual station values summarize a region; satellite heat stress does not establish observed bleaching."
+        ]
+      }
     },
     {
       "id": "n5",
+      "dataset": "noaa-offline",
       "risk_correct": true,
       "claims_supported": true,
+      "findings_complete": true,
       "observation_correct": true,
       "abstention_correct": true,
+      "passed": true,
+      "claim_evidence": {},
+      "guardrail_status": "abstained",
       "revised": false,
       "calls": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "latency_ms": 0.0,
+      "prompt_bytes": 0,
+      "latency_ms": 46.8,
       "model": null,
-      "provider": null
+      "provider": null,
+      "answer": {
+        "risk": "unknown",
+        "summary": "Insufficient data for this site and period.",
+        "claims": [],
+        "limitations": [
+          "No matching measurements or observations."
+        ]
+      }
     }
   ]
 }

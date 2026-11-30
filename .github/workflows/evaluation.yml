@@ -1,0 +1,48 @@
+name: ORCA tests and evaluations
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        storage: [sqlite, postgres]
+    services:
+      postgres:
+        image: ${{ matrix.storage == 'postgres' && 'postgres:16' || '' }}
+        env:
+          POSTGRES_USER: orca
+          POSTGRES_PASSWORD: orca-ci
+          POSTGRES_DB: orca
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U orca"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ORCA_DATABASE_URL: ${{ matrix.storage == 'postgres' && 'postgresql://orca:orca-ci@localhost:5432/orca' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: 'requirements*.txt'
+      - run: python -m pip install -r requirements-postgres.txt
+      - run: python -m unittest discover -s tests -q
+      - name: Reproduce evaluation reports
+        run: |
+          mkdir -p ci-results
+          for suite in baseline noaa reefs guardrails; do
+            python -m evaluation.run --suite "$suite" --check --output "ci-results/$suite.json"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-${{ matrix.storage }}
+          path: ci-results/

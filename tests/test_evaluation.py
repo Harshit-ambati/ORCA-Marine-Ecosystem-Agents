@@ -26,6 +26,12 @@ class EvaluationScoringTests(unittest.TestCase):
         self.assertFalse(result["claims_supported"])
         self.assertFalse(result["observation_correct"])
 
+    def test_dropping_all_findings_fails_completeness(self):
+        self.report["claims"] = []
+        self.report["claim_evidence"] = {}
+        result = score_report(self.report, self.case, self.canonical)
+        self.assertFalse(result["findings_complete"])
+
     def test_summary_cannot_claim_unobserved_bleaching(self):
         self.case["observation"] = "missing"
         self.report["summary"] = "Confirmed bleaching occurred."

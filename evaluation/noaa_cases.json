@@ -1,0 +1,10 @@
+[
+  {"id":"fk-june","dataset":"noaa-eval","site":"Florida Keys","start":"2023-06-01","end":"2023-06-05","expected_risk":"low","observation":"missing","rows":5,"peak":[0.0,"2023-06-01"],"alert":[1,"2023-06-01"]},
+  {"id":"fk-below-four","dataset":"noaa-eval","site":"Florida Keys","start":"2023-07-05","end":"2023-07-05","expected_risk":"low","observation":"missing","rows":1,"peak":[3.82,"2023-07-05"],"alert":[2,"2023-07-05"]},
+  {"id":"fk-above-four","dataset":"noaa-eval","site":"Florida Keys","start":"2023-07-05","end":"2023-07-06","expected_risk":"moderate","observation":"missing","rows":2,"peak":[4.12,"2023-07-06"],"alert":[3,"2023-07-06"]},
+  {"id":"fk-below-eight","dataset":"noaa-eval","site":"Florida Keys","start":"2023-07-10","end":"2023-07-15","expected_risk":"moderate","observation":"missing","rows":6,"peak":[7.6014,"2023-07-15"],"alert":[3,"2023-07-10"]},
+  {"id":"fk-above-eight","dataset":"noaa-eval","site":"Florida Keys","start":"2023-07-15","end":"2023-07-16","expected_risk":"high","observation":"missing","rows":2,"peak":[8.0157,"2023-07-16"],"alert":[4,"2023-07-16"]},
+  {"id":"fk-july","dataset":"noaa-eval","site":"Florida Keys","start":"2023-07-05","end":"2023-07-18","expected_risk":"high","observation":"missing","rows":14,"peak":[8.8243,"2023-07-18"],"alert":[4,"2023-07-16"]},
+  {"id":"fk-september","dataset":"noaa-eval","site":"Florida Keys","start":"2023-09-01","end":"2023-09-05","expected_risk":"high","observation":"missing","rows":5,"peak":[22.0843,"2023-09-02"],"alert":[7,"2023-09-01"]},
+  {"id":"fk-no-match","dataset":"noaa-eval","site":"Florida Keys","start":"2023-05-01","end":"2023-05-03","expected_risk":"unknown","observation":"missing","rows":0,"peak":null,"alert":null}
+]

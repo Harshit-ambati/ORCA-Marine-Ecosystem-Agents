@@ -1,0 +1,353 @@
+{
+  "mode": "deterministic",
+  "suite": "noaa",
+  "cases": 8,
+  "passed_cases": 8,
+  "risk_accuracy": 1.0,
+  "claim_support_rate": 1.0,
+  "finding_completeness_rate": 1.0,
+  "observation_accuracy": 1.0,
+  "abstention_accuracy": 1.0,
+  "critic_challenges": 0,
+  "fallback_cases": 0,
+  "total_prompt_bytes": 0,
+  "total_calls": 0,
+  "total_input_tokens": 0,
+  "total_output_tokens": 0,
+  "mean_latency_ms": 554.4,
+  "details": [
+    {
+      "id": "fk-june",
+      "dataset": "noaa-eval",
+      "risk_correct": true,
+      "claims_supported": true,
+      "findings_complete": true,
+      "observation_correct": true,
+      "abstention_correct": true,
+      "row_count_correct": true,
+      "source_correct": true,
+      "reference_findings_correct": true,
+      "missing_observation_disclosed": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 0.0 \u00b0C-weeks on 2023-06-01.": [
+          "noaa-florida_keys-2023-06-01"
+        ],
+        "NOAA seven-day maximum alert code reached 1 on 2023-06-01.": [
+          "noaa-florida_keys-2023-06-01"
+        ]
+      },
+      "guardrail_status": "passed",
+      "revised": false,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "prompt_bytes": 0,
+      "latency_ms": 3993.7,
+      "model": null,
+      "provider": null,
+      "answer": {
+        "risk": "low",
+        "summary": "The selected records indicate low heat-stress category at Florida Keys.",
+        "claims": [
+          "Peak DHW was 0.0 \u00b0C-weeks on 2023-06-01.",
+          "NOAA seven-day maximum alert code reached 1 on 2023-06-01."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "NOAA virtual station values summarize a region; satellite heat stress does not establish observed bleaching."
+        ]
+      }
+    },
+    {
+      "id": "fk-below-four",
+      "dataset": "noaa-eval",
+      "risk_correct": true,
+      "claims_supported": true,
+      "findings_complete": true,
+      "observation_correct": true,
+      "abstention_correct": true,
+      "row_count_correct": true,
+      "source_correct": true,
+      "reference_findings_correct": true,
+      "missing_observation_disclosed": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 3.82 \u00b0C-weeks on 2023-07-05.": [
+          "noaa-florida_keys-2023-07-05"
+        ],
+        "NOAA seven-day maximum alert code reached 2 on 2023-07-05.": [
+          "noaa-florida_keys-2023-07-05"
+        ]
+      },
+      "guardrail_status": "passed",
+      "revised": false,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "prompt_bytes": 0,
+      "latency_ms": 62.5,
+      "model": null,
+      "provider": null,
+      "answer": {
+        "risk": "low",
+        "summary": "The selected records indicate low heat-stress category at Florida Keys.",
+        "claims": [
+          "Peak DHW was 3.82 \u00b0C-weeks on 2023-07-05.",
+          "NOAA seven-day maximum alert code reached 2 on 2023-07-05."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "NOAA virtual station values summarize a region; satellite heat stress does not establish observed bleaching."
+        ]
+      }
+    },
+    {
+      "id": "fk-above-four",
+      "dataset": "noaa-eval",
+      "risk_correct": true,
+      "claims_supported": true,
+      "findings_complete": true,
+      "observation_correct": true,
+      "abstention_correct": true,
+      "row_count_correct": true,
+      "source_correct": true,
+      "reference_findings_correct": true,
+      "missing_observation_disclosed": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 4.12 \u00b0C-weeks on 2023-07-06.": [
+          "noaa-florida_keys-2023-07-06"
+        ],
+        "NOAA seven-day maximum alert code reached 3 on 2023-07-06.": [
+          "noaa-florida_keys-2023-07-06"
+        ]
+      },
+      "guardrail_status": "passed",
+      "revised": false,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "prompt_bytes": 0,
+      "latency_ms": 57.2,
+      "model": null,
+      "provider": null,
+      "answer": {
+        "risk": "moderate",
+        "summary": "The selected records indicate moderate heat-stress category at Florida Keys.",
+        "claims": [
+          "Peak DHW was 4.12 \u00b0C-weeks on 2023-07-06.",
+          "NOAA seven-day maximum alert code reached 3 on 2023-07-06."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "NOAA virtual station values summarize a region; satellite heat stress does not establish observed bleaching."
+        ]
+      }
+    },
+    {
+      "id": "fk-below-eight",
+      "dataset": "noaa-eval",
+      "risk_correct": true,
+      "claims_supported": true,
+      "findings_complete": true,
+      "observation_correct": true,
+      "abstention_correct": true,
+      "row_count_correct": true,
+      "source_correct": true,
+      "reference_findings_correct": true,
+      "missing_observation_disclosed": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 7.6014 \u00b0C-weeks on 2023-07-15.": [
+          "noaa-florida_keys-2023-07-15"
+        ],
+        "NOAA seven-day maximum alert code reached 3 on 2023-07-10.": [
+          "noaa-florida_keys-2023-07-10"
+        ]
+      },
+      "guardrail_status": "passed",
+      "revised": false,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "prompt_bytes": 0,
+      "latency_ms": 59.0,
+      "model": null,
+      "provider": null,
+      "answer": {
+        "risk": "moderate",
+        "summary": "The selected records indicate moderate heat-stress category at Florida Keys.",
+        "claims": [
+          "Peak DHW was 7.6014 \u00b0C-weeks on 2023-07-15.",
+          "NOAA seven-day maximum alert code reached 3 on 2023-07-10."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "NOAA virtual station values summarize a region; satellite heat stress does not establish observed bleaching."
+        ]
+      }
+    },
+    {
+      "id": "fk-above-eight",
+      "dataset": "noaa-eval",
+      "risk_correct": true,
+      "claims_supported": true,
+      "findings_complete": true,
+      "observation_correct": true,
+      "abstention_correct": true,
+      "row_count_correct": true,
+      "source_correct": true,
+      "reference_findings_correct": true,
+      "missing_observation_disclosed": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 8.0157 \u00b0C-weeks on 2023-07-16.": [
+          "noaa-florida_keys-2023-07-16"
+        ],
+        "NOAA seven-day maximum alert code reached 4 on 2023-07-16.": [
+          "noaa-florida_keys-2023-07-16"
+        ]
+      },
+      "guardrail_status": "passed",
+      "revised": false,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "prompt_bytes": 0,
+      "latency_ms": 66.4,
+      "model": null,
+      "provider": null,
+      "answer": {
+        "risk": "high",
+        "summary": "The selected records indicate high heat-stress category at Florida Keys.",
+        "claims": [
+          "Peak DHW was 8.0157 \u00b0C-weeks on 2023-07-16.",
+          "NOAA seven-day maximum alert code reached 4 on 2023-07-16."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "NOAA virtual station values summarize a region; satellite heat stress does not establish observed bleaching."
+        ]
+      }
+    },
+    {
+      "id": "fk-july",
+      "dataset": "noaa-eval",
+      "risk_correct": true,
+      "claims_supported": true,
+      "findings_complete": true,
+      "observation_correct": true,
+      "abstention_correct": true,
+      "row_count_correct": true,
+      "source_correct": true,
+      "reference_findings_correct": true,
+      "missing_observation_disclosed": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 8.8243 \u00b0C-weeks on 2023-07-18.": [
+          "noaa-florida_keys-2023-07-18"
+        ],
+        "NOAA seven-day maximum alert code reached 4 on 2023-07-16.": [
+          "noaa-florida_keys-2023-07-16"
+        ]
+      },
+      "guardrail_status": "passed",
+      "revised": false,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "prompt_bytes": 0,
+      "latency_ms": 65.6,
+      "model": null,
+      "provider": null,
+      "answer": {
+        "risk": "high",
+        "summary": "The selected records indicate high heat-stress category at Florida Keys.",
+        "claims": [
+          "Peak DHW was 8.8243 \u00b0C-weeks on 2023-07-18.",
+          "NOAA seven-day maximum alert code reached 4 on 2023-07-16."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "NOAA virtual station values summarize a region; satellite heat stress does not establish observed bleaching."
+        ]
+      }
+    },
+    {
+      "id": "fk-september",
+      "dataset": "noaa-eval",
+      "risk_correct": true,
+      "claims_supported": true,
+      "findings_complete": true,
+      "observation_correct": true,
+      "abstention_correct": true,
+      "row_count_correct": true,
+      "source_correct": true,
+      "reference_findings_correct": true,
+      "missing_observation_disclosed": true,
+      "passed": true,
+      "claim_evidence": {
+        "Peak DHW was 22.0843 \u00b0C-weeks on 2023-09-02.": [
+          "noaa-florida_keys-2023-09-02"
+        ],
+        "NOAA seven-day maximum alert code reached 7 on 2023-09-01.": [
+          "noaa-florida_keys-2023-09-01"
+        ]
+      },
+      "guardrail_status": "passed",
+      "revised": false,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "prompt_bytes": 0,
+      "latency_ms": 73.0,
+      "model": null,
+      "provider": null,
+      "answer": {
+        "risk": "high",
+        "summary": "The selected records indicate high heat-stress category at Florida Keys.",
+        "claims": [
+          "Peak DHW was 22.0843 \u00b0C-weeks on 2023-09-02.",
+          "NOAA seven-day maximum alert code reached 7 on 2023-09-01."
+        ],
+        "limitations": [
+          "No direct bleaching observations are available for this selection.",
+          "NOAA virtual station values summarize a region; satellite heat stress does not establish observed bleaching."
+        ]
+      }
+    },
+    {
+      "id": "fk-no-match",
+      "dataset": "noaa-eval",
+      "risk_correct": true,
+      "claims_supported": true,
+      "findings_complete": true,
+      "observation_correct": true,
+      "abstention_correct": true,
+      "row_count_correct": true,
+      "source_correct": true,
+      "reference_findings_correct": true,
+      "missing_observation_disclosed": true,
+      "passed": true,
+      "claim_evidence": {},
+      "guardrail_status": "abstained",
+      "revised": false,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "prompt_bytes": 0,
+      "latency_ms": 57.7,
+      "model": null,
+      "provider": null,
+      "answer": {
+        "risk": "unknown",
+        "summary": "Insufficient data for this site and period.",
+        "claims": [],
+        "limitations": [
+          "No matching measurements or observations."
+        ]
+      }
+    }
+  ]
+}

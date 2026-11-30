@@ -33,7 +33,7 @@ class GeminiAdapterTests(unittest.TestCase):
 
         fake_google = types.ModuleType("google")
         fake_google.genai = types.SimpleNamespace(Client=FakeClient)
-        with patch.dict(os.environ, {"ORCA_PROVIDER": "gemini", "GEMINI_API_KEY": "test-only"}), \
+        with patch.dict(os.environ, {"ORCA_PROVIDER": "gemini", "ORCA_MODEL": "gemini-3.8-flash", "GEMINI_API_KEY": "test-only"}), \
              patch.dict(sys.modules, {"google": fake_google}):
             result = _llm("reasoner", {"evidence": []}, PROPOSAL_SCHEMA)
             self.assertEqual(_model_name(), "gemini-3.8-flash")

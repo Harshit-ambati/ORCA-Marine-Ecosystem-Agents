@@ -24,6 +24,11 @@ class NOAATests(unittest.TestCase):
         with self.assertRaises(DataError):
             parse_station_text(TEXT.replace("BAA_7day_max", "UNKNOWN"))
 
+    def test_duplicate_station_date_rejected(self):
+        duplicate = TEXT.strip().splitlines()[-1]
+        with self.assertRaisesRegex(DataError, "duplicate station date"):
+            parse_station_text(TEXT.rstrip() + "\n" + duplicate)
+
     def test_api_offline_case(self):
         client = TestClient(app)
         info = client.get("/api/datasets/noaa-offline")
@@ -34,6 +39,7 @@ class NOAATests(unittest.TestCase):
             "question": "What is the thermal stress?"})
         self.assertEqual(result.status_code, 200)
         self.assertEqual(result.json()["risk"], "high")
+        self.assertEqual(result.json()["guardrail_status"], "passed")
         self.assertTrue(result.json()["claim_evidence"])
 
     @patch("orca.api.fetch_station")

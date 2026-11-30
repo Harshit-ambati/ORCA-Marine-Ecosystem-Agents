@@ -1,0 +1,3 @@
+site,date,sea_surface_temp_c,temp_anomaly_c,dhw_c_weeks,bleaching_observed,source
+Cheeca Rocks,2023-07-31,,,,true,https://www.aoml.noaa.gov/media-resources/
+Cheeca Rocks,2023-08-01,,,,true,https://www.aoml.noaa.gov/media-resources/

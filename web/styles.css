@@ -17,10 +17,10 @@ main{padding:0 clamp(24px,5vw,88px)}.masthead{min-height:435px;display:grid;grid
 .trace li{padding-bottom:12px}.trace p{line-height:1.45;margin:3px 0}.trace small{display:inline-block;margin-top:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Monochrome, compact workspace */
-.masthead{display:block;min-height:0}
+.masthead{min-height:435px}
 .masthead-copy{max-width:1000px;padding:48px 0 45px}
-.masthead-aside{display:none}
 .masthead h1{font-size:clamp(37px,3.7vw,61px)}
+@media(max-width:850px){.masthead{min-height:0}}
 .masthead h1 span,.method h2 span{color:#bdbdbd}
 .lead{margin:19px 0 23px}
 .text-link{border-color:#a0a0a0;color:#e8e8e8}
@@ -65,3 +65,30 @@ main{padding:0 clamp(24px,5vw,88px)}.masthead{min-height:435px;display:grid;grid
 .specialist-card p{font-size:10px;line-height:1.6;color:#bbb;margin:0 0 14px}
 .specialist-refs a{margin-right:5px}
 .specialist-selection{display:block;margin-top:9px;font:500 9px 'IBM Plex Mono',monospace;color:#aaa}
+.live-progress{min-height:668px;padding:35px clamp(24px,4vw,54px) 27px;background:radial-gradient(ellipse at 50% 40%,#232323 0,#191919 59%);display:flex;flex-direction:column;overflow:hidden}
+.progress-topline{display:flex;align-items:center;gap:11px;color:#a5a5a5;font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.1em}
+.progress-topline #progress-count{margin-left:auto;color:#818181}
+.progress-pulse{width:7px;height:7px;border-radius:50%;background:#d4d4d4;box-shadow:0 0 0 0 #ffffff55;animation:progress-pulse 1.8s ease-out infinite}
+.progress-center{flex:1;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 0 15px}
+.agent-orbit{width:min(230px,56vw);height:min(230px,56vw);position:relative;margin-bottom:32px;filter:drop-shadow(0 0 30px #ffffff0d)}
+.orbit-track{position:absolute;inset:0;border:1px solid #c4c4c421;border-radius:50%;animation:orbit-rotate 10s linear infinite}
+.orbit-track:before{content:"";position:absolute;width:7px;height:7px;top:14%;left:14%;border-radius:50%;background:#d8d8d8;box-shadow:0 0 16px #ffffff88}
+.orbit-two{inset:22px;border-style:dashed;border-color:#c4c4c42d;animation-duration:15s;animation-direction:reverse}.orbit-two:before{top:10%;left:72%;width:5px;height:5px;background:#a6a6a6}
+.orbit-three{inset:48px;border-color:#d3d3d347;animation-duration:7s}.orbit-three:before{top:76%;left:9%;width:4px;height:4px}
+.orbit-core{position:absolute;inset:37%;border-radius:50%;display:grid;place-items:center;border:1px solid #d7d7d769;background:#292929;box-shadow:0 0 0 9px #ffffff0a,0 0 38px #ffffff1a;animation:core-breathe 2.8s ease-in-out infinite}
+.core-mark{width:13px;height:13px;background:#d8d8d8;border-radius:50%;box-shadow:0 0 16px #f0f0f055}
+.live-progress h3{color:#dedede;font:600 15px Manrope,Arial,sans-serif;letter-spacing:.01em;margin:0 0 8px}
+.progress-active{max-width:480px;min-height:21px;color:#8a8a8a;font:400 10px/1.6 'IBM Plex Mono',monospace;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress-history{border-top:1px solid #ffffff1c;padding-top:14px;min-height:112px}
+.progress-history-title{font:500 8px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#888}
+.progress-steps{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;min-height:55px}
+.progress-item{display:flex;gap:11px;align-items:baseline;min-width:0;animation:step-in .3s ease-out both}
+.progress-agent{font:500 9px 'IBM Plex Mono',monospace;color:#a9a9a9;white-space:nowrap}.progress-item p{font:400 9px/1.4 'IBM Plex Mono',monospace;color:#777;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes progress-pulse{70%{box-shadow:0 0 0 9px #ffffff00}100%{box-shadow:0 0 0 0 #ffffff00}}
+@keyframes orbit-rotate{to{transform:rotate(360deg)}}
+@keyframes core-breathe{50%{box-shadow:0 0 0 16px #ffffff10,0 0 49px #ffffff33}}
+@keyframes step-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.live-progress.failed .orbit-track,.live-progress.failed .orbit-core,.live-progress.failed .progress-pulse,.live-progress.complete .orbit-track,.live-progress.complete .orbit-core,.live-progress.complete .progress-pulse{animation:none}
+.live-progress.failed .orbit-track{opacity:.3}.live-progress.failed .progress-active{max-width:560px;color:#d0d0d0;white-space:normal;overflow:visible}
+@media(max-width:600px){.live-progress{min-height:510px;padding:25px 22px}.progress-center{min-height:310px}.agent-orbit{width:175px;height:175px;margin-bottom:25px}.progress-active{max-width:90%;white-space:normal}.progress-agent{max-width:105px;overflow:hidden;text-overflow:ellipsis}}
+@media(prefers-reduced-motion:reduce){.progress-pulse,.orbit-track,.orbit-core,.progress-item{animation:none}}

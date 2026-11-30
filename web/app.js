@@ -14,7 +14,7 @@ function renderTimeline(rows) {
   const chart = $("timeline-chart");
   chart.replaceChildren();
   const label = chartMetric === "dhw_c_weeks" ? "DHW (°C-weeks)" : "Temperature anomaly (°C)";
-  const ordered = [...rows].sort((a, b) => a.date.localeCompare(b.date));
+  const ordered = rows.filter((row) => row.record_type !== "field").sort((a, b) => a.date.localeCompare(b.date));
   const stride = Math.max(1, Math.ceil(ordered.length / 450));
   const plotted = ordered.filter((_, index) => index % stride === 0 || index === ordered.length - 1);
   const valid = plotted.filter((row) => Number.isFinite(row[chartMetric]));
@@ -53,7 +53,9 @@ function renderTimeline(rows) {
   let previous = null;
   for (const row of plotted) {
     if (!Number.isFinite(row[chartMetric])) { previous = null; continue; }
-    if (previous) chart.append(svgNode("line", {x1: x(previous), y1: y(previous[chartMetric]),
+    const stationGap = row.record_type?.startsWith("satellite") && previous &&
+      Date.parse(row.date) - Date.parse(previous.date) > stride * 86400000;
+    if (previous && !stationGap) chart.append(svgNode("line", {x1: x(previous), y1: y(previous[chartMetric]),
       x2: x(row), y2: y(row[chartMetric]), class: "chart-line"}));
     const link = svgNode("a", {href: recordHref(row.id),
       "aria-label": `${row.date}: ${row[chartMetric]} ${label}. View source record ${row.id}`});
@@ -92,6 +94,7 @@ function fillList(target, values, empty) {
 function setDataset(info, source = "sample") {
   datasetId = info.id;
   currentReport = null;
+  $("saved-run").hidden = true;
   $("site").replaceChildren(...info.sites.map((name) => {
     const option = node("option", name);
     option.value = name;
@@ -99,6 +102,10 @@ function setDataset(info, source = "sample") {
   }));
   $("start").value = info.start;
   $("end").value = info.end;
+  if (info.id === "cheeca-rocks") {
+    $("start").value = "2023-07-31";
+    $("end").value = "2023-08-01";
+  }
   const labels = {sample: "Synthetic sample", offline: "Offline NOAA excerpt", live: "NOAA station export", upload: "Uploaded CSV"};
   for (const id of ["sample", "offline", "live"]) {
     $("" + id).classList.toggle("active", source === id);
@@ -107,6 +114,7 @@ function setDataset(info, source = "sample") {
   $("dataset-note").textContent = `${labels[source]} · ${info.rows} records · ${info.sites.length} site(s)`;
   $("report").hidden = true;
   $("empty").hidden = false;
+  $("live-progress").hidden = true;
   $("output-state").textContent = "AWAITING INPUT";
 }
 async function parseResponse(response) {
@@ -122,12 +130,18 @@ function renderClaims(result) {
   const items = result.claims.length ? result.claims : ["No supported claims for this period."];
   $("claims").replaceChildren(...items.map((claim) => {
     const li = node("li", claim);
-    for (const id of result.claim_evidence?.[claim] || []) {
+    const references = result.claim_evidence?.[claim] || [];
+    for (const id of references.slice(0, 8)) {
       if (!available.has(id)) continue;
       const link = node("a", `[${id}]`, "evidence-link");
       link.href = recordHref(id);
       link.title = `Jump to evidence record ${id}`;
       li.append(" ", link);
+    }
+    if (references.length > 8) {
+      const more = node("a", `+${references.length - 8} in source records`, "evidence-link");
+      more.href = "#source-records";
+      li.append(" ", more);
     }
     return li;
   }));
@@ -169,6 +183,7 @@ function renderSpecialists(result) {
 }
 function showReport(result) {
   $("empty").hidden = true;
+  $("live-progress").hidden = true;
   $("report").hidden = false;
   $("output-state").textContent = "REPORT READY";
   $("risk").textContent = `${result.risk.toUpperCase()} RISK`;
@@ -176,18 +191,26 @@ function showReport(result) {
   $("mode").textContent = result.mode === "llm" ? "LLM agents" : "Rule-based demo";
   $("summary").textContent = result.summary;
   $("site-title").textContent = result.site;
+  if (result.run_id) showRunLink(result.run_id);
   $("metrics").textContent = `${result.orchestration === "langgraph" ? "LangGraph · " : ""}${result.metrics?.latency_ms ?? 0} ms · ${result.metrics?.calls ?? 0} LLM calls · ${result.metrics?.input_tokens ?? 0} input tokens · ${result.metrics?.output_tokens ?? 0} output tokens`;
   renderClaims(result);
   renderTimeline(result.evidence);
   renderSpecialists(result);
   fillList($("limitations"), result.limitations, "No additional data limitations recorded.");
-  $("review-tag").textContent = result.mode === "llm"
-    ? (result.revised ? "Critic challenged and revised" : "Critic approved")
-    : "Rule-based checks passed";
+  const reviewLabels = {
+    passed: "Evidence checks passed",
+    revised: "Revised and checked",
+    fallback: "Verified baseline used",
+    abstained: "Insufficient evidence"
+  };
+  $("review-tag").textContent = reviewLabels[result.guardrail_status] ?? "Reviewed report";
   $("trace").replaceChildren(...result.trace.map((item) => {
     const li = document.createElement("li");
     li.append(node("span", item.agent, "agent"), node("span", item.action, "action"), node("p", item.detail));
-    if (item.evidence.length) li.append(node("small", `Evidence: ${item.evidence.join(", ")}`));
+    if (item.evidence.length) {
+      const extra = item.evidence.length > 8 ? ` (+${item.evidence.length - 8} in source records)` : "";
+      li.append(node("small", `Evidence: ${item.evidence.slice(0, 8).join(", ")}${extra}`));
+    }
     return li;
   }));
   $("evidence").replaceChildren(...result.evidence.map((row) => {
@@ -264,6 +287,86 @@ async function loadSource(source, request) {
     setStatus(error.message, true);
   }
 }
+function showProgress() {
+  $("empty").hidden = true;
+  $("report").hidden = true;
+  $("live-progress").hidden = false;
+  $("live-progress").classList.remove("failed");
+  $("live-progress").classList.remove("complete");
+  $("progress-heading").textContent = "Agents at work";
+  $("progress-steps").replaceChildren();
+  $("progress-count").textContent = "00 STEPS";
+  $("live-progress").dataset.steps = "0";
+  $("progress-active").textContent = "Checking the selected evidence.";
+}
+function addProgress(event) {
+  const item = node("li", "", "progress-item");
+  item.append(node("span", event.agent, "progress-agent"), node("p", event.detail));
+  $("progress-steps").append(item);
+  while ($("progress-steps").children.length > 3) $("progress-steps").firstElementChild.remove();
+  const count = Number($("live-progress").dataset.steps) + 1;
+  $("live-progress").dataset.steps = String(count);
+  $("progress-count").textContent = `${String(count).padStart(2, "0")} STEPS`;
+  $("progress-active").textContent = `${event.agent} is processing the investigation.`;
+}
+async function streamInvestigation(payload) {
+  const response = await fetch("/api/investigate/stream", {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)
+  });
+  if (!response.ok) return parseResponse(response);
+  if (!response.body) throw new Error("The browser cannot read the investigation stream.");
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let result = null;
+  function handle(line) {
+    if (!line.trim()) return;
+    const event = JSON.parse(line);
+    if (event.type === "progress") addProgress(event);
+    if (event.type === "error") throw new Error(event.message || "Investigation failed.");
+    if (event.type === "result") result = event.report;
+  }
+  try {
+    while (true) {
+      const {value, done} = await reader.read();
+      buffer += decoder.decode(value || new Uint8Array(), {stream: !done});
+      const lines = buffer.split("\n");
+      buffer = lines.pop();
+      for (const line of lines) handle(line);
+      if (done) break;
+    }
+    handle(buffer);
+    if (!result) throw new Error("The investigation stopped before a report was ready.");
+    return result;
+  } finally {
+    reader.releaseLock();
+  }
+}
+function showRunLink(id) {
+  const url = new URL(location.pathname, location.origin);
+  url.searchParams.set("run", id);
+  url.hash = "workspace";
+  $("saved-run").href = url.href;
+  $("saved-run").hidden = false;
+}
+async function waitForRun(id) {
+  showRunLink(id);
+  for (;;) {
+    const run = await parseResponse(await fetch(`/api/runs/${encodeURIComponent(id)}`, {cache: "no-store"}));
+    if (run.status === "completed") return run.report;
+    if (run.status === "failed") throw new Error(run.error || "The investigation failed.");
+    $("progress-heading").textContent = run.status === "queued" ? "Waiting for worker" : "Agents at work";
+    $("progress-active").textContent = "You can return to this investigation using its saved link.";
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+  }
+}
+async function queueInvestigation(payload) {
+  const response = await fetch("/api/runs", {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)
+  });
+  const queued = await parseResponse(response);
+  return waitForRun(queued.id);
+}
 $("file").addEventListener("change", async (event) => {
   const file = event.target.files[0];
   if (!file) return;
@@ -282,29 +385,62 @@ $("run").addEventListener("click", async () => {
   }
   $("run").disabled = true;
   $("output-state").textContent = "INVESTIGATING";
+  const selection = {dataset: datasetId, site: $("site").value,
+    start: $("start").value, end: $("end").value, question: $("question").value.trim()};
+  showProgress();
+  const progressStarted = performance.now();
   setStatus("Agents are investigating…");
   try {
-    const result = await parseResponse(await fetch("/api/investigate", {
-      method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({dataset_id: datasetId, site: $("site").value,
-        start: $("start").value, end: $("end").value,
-        question: $("question").value.trim(), use_llm: $("llm").checked})
-    }));
-    currentReport = {result, selection: {dataset: datasetId, site: $("site").value,
-      start: $("start").value, end: $("end").value, question: $("question").value.trim()}};
+    const execute = $("background-run").checked ? queueInvestigation : streamInvestigation;
+    const result = await execute({dataset_id: selection.dataset, site: selection.site,
+      start: selection.start, end: selection.end, question: selection.question, use_llm: $("llm").checked});
+    currentReport = {result, selection};
+    $("live-progress").classList.add("complete");
+    $("progress-heading").textContent = "Report ready";
+    $("progress-active").textContent = "Evidence review complete. Opening the report.";
+    const remaining = 650 - (performance.now() - progressStarted);
+    if (remaining > 0) await new Promise((resolve) => setTimeout(resolve, remaining));
     showReport(result);
     setStatus(`Complete · ${result.trace.length} agent steps`);
   } catch (error) {
     $("output-state").textContent = "NEEDS ATTENTION";
+    $("live-progress").classList.add("failed");
+    $("progress-heading").textContent = "Investigation stopped";
+    $("progress-active").textContent = error.message;
     setStatus(error.message, true);
   } finally {
     $("run").disabled = false;
   }
 });
 $("sample").addEventListener("click", () => loadSource("sample", () => fetch("/api/datasets/sample")));
-$("offline").addEventListener("click", () => loadSource("offline", () => fetch("/api/datasets/noaa-offline")));
+$("offline").addEventListener("click", () => {
+  const station = $("noaa-station").selectedOptions[0];
+  return loadSource("offline", () => fetch(`/api/datasets/${station.dataset.dataset}`));
+});
 $("live").addEventListener("click", () => loadSource("live", () => fetch("/api/noaa/import", {
   method: "POST", headers: {"Content-Type": "application/json"},
-  body: JSON.stringify({station: "florida_keys", start: $("start").value, end: $("end").value})
+  body: JSON.stringify({station: $("noaa-station").value, start: $("start").value, end: $("end").value})
 })));
-loadSource("sample", () => fetch("/api/datasets/sample"));
+
+async function initialize() {
+  await loadSource("sample", () => fetch("/api/datasets/sample"));
+  const savedId = new URLSearchParams(location.search).get("run");
+  if (!savedId) return;
+  $("run").disabled = true;
+  showProgress();
+  try {
+    const result = await waitForRun(savedId);
+    currentReport = {result, selection: {start: result.period?.start ?? "unknown",
+      end: result.period?.end ?? "unknown", question: result.question ?? "Unavailable"}};
+    showReport(result);
+    setStatus("Saved investigation loaded.");
+  } catch (error) {
+    $("live-progress").classList.add("failed");
+    $("progress-heading").textContent = "Investigation unavailable";
+    $("progress-active").textContent = error.message;
+    setStatus(error.message, true);
+  } finally {
+    $("run").disabled = false;
+  }
+}
+initialize();
