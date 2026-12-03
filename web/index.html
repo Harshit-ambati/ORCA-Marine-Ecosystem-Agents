@@ -14,7 +14,7 @@
   <div class="site-shell">
     <header class="site-header" id="top">
       <a class="identity" href="#top" aria-label="ORCA home"><span class="identity-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="identity-name">ORCA</span><span class="identity-caption">MARINE INTELLIGENCE</span></a>
-      <nav aria-label="Main navigation"><a href="#workspace">Platform</a><a href="#method">Methodology</a><a href="#about">About</a></nav>
+      <nav aria-label="Main navigation"><a href="#workspace">Platform</a><a href="#knowledge">References</a><a href="#method">Methodology</a><a href="#about">About</a></nav>
       <span class="header-status"><span class="status-light"></span> RESEARCH PROTOTYPE <b>V0.1</b></span>
     </header>
 
@@ -56,9 +56,10 @@
                 </select>
               </div></div>
               <p id="dataset-note" class="dataset-note">Loading sample data…</p>
-              <label for="file" class="upload"><span class="upload-arrow" aria-hidden="true">↥</span><span><strong>Import a CSV dataset</strong><small>UTF-8 / up to 2 MB / session storage</small></span><span class="upload-action">BROWSE ↗</span></label><input id="file" class="visually-hidden" type="file" accept=".csv,text/csv">
+              <label for="file" class="upload"><span class="upload-arrow" aria-hidden="true">↥</span><span><strong>Import a CSV dataset</strong><small>UTF-8 / up to 2 MB</small></span><span class="upload-action">BROWSE ↗</span></label><input id="file" class="visually-hidden" type="file" accept=".csv,text/csv">
               <div class="field-grid"><div class="full"><label for="site">REEF SITE</label><select id="site" required></select></div><div><label for="start">START DATE</label><input id="start" type="date" required></div><div><label for="end">END DATE</label><input id="end" type="date" required></div></div>
-              <label for="question" class="field-label">RESEARCH QUESTION</label><textarea id="question" rows="3" maxlength="500">What do the available records tell us about bleaching risk during this period?</textarea>
+              <label for="question" class="field-label">RESEARCH QUESTION</label><textarea id="question" rows="3" maxlength="500" aria-describedby="question-help">What do the available records tell us about bleaching risk during this period?</textarea>
+              <p id="question-help" class="dataset-note">Ask about heat stress, bleaching observations, or data coverage for the selected reef and dates.</p>
               <label class="mode-switch"><input id="llm" type="checkbox"><span class="switch-track" aria-hidden="true"></span><span><strong>LLM reasoning & critique</strong><small>Optional. Requires a valid server-side API key.</small></span></label>
               <button id="run" class="run-button" type="button"><span>RUN INVESTIGATION</span><span aria-hidden="true">↗</span></button>
               <label class="mode-switch"><input id="background-run" type="checkbox"><span class="switch-track" aria-hidden="true"></span><span><strong>Run in background</strong><small>Requires an ORCA worker. Keep the report link to return later.</small></span></label>
@@ -95,6 +96,20 @@
               <div class="table-scroll"><table><thead><tr><th>DATE</th><th>SST °C</th><th>ANOMALY °C</th><th>DHW</th><th>OBSERVED</th><th>SOURCE / ID</th></tr></thead><tbody id="evidence"></tbody></table></div>
             </div>
           </section>
+        </div>
+      </section>
+
+      <section class="workspace knowledge-panel" id="knowledge" aria-labelledby="knowledge-title">
+        <div class="panel-content">
+          <h2 id="knowledge-title">Scientific references</h2>
+          <form id="knowledge-form">
+            <label for="knowledge-question" class="field-label">Ask about coral science</label>
+            <input id="knowledge-question" type="text" maxlength="500" required placeholder="What does DHW mean?">
+            <label class="mode-switch"><input id="knowledge-llm" type="checkbox"><span class="switch-track" aria-hidden="true"></span><span>Use AI to select relevant passages</span></label>
+            <button id="knowledge-submit" class="export-button" type="submit">Find an explanation</button>
+          </form>
+          <p id="knowledge-status" class="status-message" role="status"></p>
+          <ol id="knowledge-results" class="knowledge-results" aria-label="Answer with sources"></ol>
         </div>
       </section>
 

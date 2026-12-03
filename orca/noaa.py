@@ -81,7 +81,10 @@ def parse_station_text(content: str, station: str = "florida_keys",
 def fetch_station(station: str, start: str, end: str) -> list[dict]:
     if station not in STATIONS:
         raise DataError("Unknown NOAA station")
-    if (date.fromisoformat(end) - date.fromisoformat(start)).days > 366:
+    days = (date.fromisoformat(end) - date.fromisoformat(start)).days + 1
+    if days < 1:
+        raise DataError("Start date must be on or before end date")
+    if days > 366:
         raise DataError("Choose a NOAA window of at most 366 days")
     request = Request(STATION_SOURCES[station], headers={"User-Agent": "ORCA-university-research/1.0"})
     try:

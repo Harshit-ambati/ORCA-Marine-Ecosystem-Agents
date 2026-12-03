@@ -11,6 +11,24 @@ from orca.graph import graph_events
 
 
 class StreamTests(unittest.TestCase):
+    def test_unrelated_question_is_rejected_before_starting_any_run(self):
+        request = {"dataset_id": "sample", "site": "Example Reef A",
+                   "start": "2026-06-01", "end": "2026-07-15"}
+        with patch.dict("os.environ", {"ORCA_PROVIDER": "gemini", "GEMINI_API_KEY": ""}), \
+             patch("orca.workflow._llm") as model, patch("orca.api.store") as store, TestClient(app) as client:
+            for question in ("Who won the 2018 FIFA World Cup?", "What temperature should I bake bread at?",
+                             "What is the alert code on my washing machine?",
+                             "What is the population of fish on this reef?"):
+                for path in ("/api/investigate", "/api/investigate/stream", "/api/runs"):
+                    for use_llm in (False, True):
+                        with self.subTest(question=question, path=path, use_llm=use_llm):
+                            response = client.post(path, json={**request, "question": question, "use_llm": use_llm})
+                            self.assertEqual(response.status_code, 400)
+                            self.assertIn("Ask about coral heat stress", response.json()["detail"])
+            model.assert_not_called()
+            store.save_report.assert_not_called()
+            store.enqueue.assert_not_called()
+
     def test_quota_error_is_clear_in_stream_and_standard_endpoint(self):
         class ProviderQuotaError(Exception):
             code = 429

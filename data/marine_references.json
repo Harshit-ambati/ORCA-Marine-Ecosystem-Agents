@@ -1,0 +1,137 @@
+[
+  {
+    "id": "dhw",
+    "title": "Degree Heating Weeks",
+    "url": "https://www.coralreefwatch.noaa.gov/product/5km/methodology.php",
+    "keywords": [
+      "dhw",
+      "degree heating week",
+      "degree heating weeks",
+      "accumulated heat",
+      "12 weeks",
+      "cumulative heat"
+    ],
+    "text": "Degree Heating Weeks (DHW) measure how much qualifying heat stress accumulated over the previous 12 weeks. NOAA sums daily Coral Bleaching HotSpot values of at least 1 degree Celsius and divides by seven to express the result in degree Celsius-weeks."
+  },
+  {
+    "id": "thresholds",
+    "title": "DHW and bleaching risk thresholds",
+    "url": "https://www.coralreefwatch.noaa.gov/product/5km/methodology.php",
+    "keywords": [
+      "threshold",
+      "thresholds",
+      "4 dhw",
+      "8 dhw",
+      "severity",
+      "bleaching risk"
+    ],
+    "text": "NOAA reports field evidence linking 4 degree Celsius-weeks to reef-wide bleaching and 8 degree Celsius-weeks to reef-wide bleaching with mortality of heat-sensitive corals. These values describe risk relationships. Confirming what happened at a particular reef requires observations."
+  },
+  {
+    "id": "hotspot",
+    "title": "Coral Bleaching HotSpot",
+    "url": "https://www.coralreefwatch.noaa.gov/product/5km/methodology.php",
+    "keywords": [
+      "hotspot",
+      "hot spot",
+      "hotspots",
+      "summer maximum",
+      "bleaching temperature",
+      "different temperatures",
+      "temperature tolerance"
+    ],
+    "text": "A Coral Bleaching HotSpot measures how far sea surface temperature exceeds the location's usual summertime maximum. NOAA bases that reference on a local temperature climatology, so the same water temperature can correspond to different levels of heat stress at different locations."
+  },
+  {
+    "id": "anomaly",
+    "title": "Sea surface temperature anomaly",
+    "url": "https://www.coralreefwatch.noaa.gov/product/5km/methodology.php",
+    "keywords": [
+      "sst",
+      "ssta",
+      "temperature anomaly",
+      "temperature anomalies",
+      "sea surface temperature",
+      "normal temperature"
+    ],
+    "text": "NOAA's sea surface temperature anomaly describes the difference between sea surface temperature and the expected temperature for that location and time of year. The HotSpot product uses a different reference: the usual summertime maximum."
+  },
+  {
+    "id": "bleaching",
+    "title": "What is coral bleaching?",
+    "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html",
+    "keywords": [
+      "coral bleaching",
+      "what is bleaching",
+      "bleaching happen",
+      "bleach",
+      "bleaching",
+      "turn white",
+      "algae",
+      "zooxanthellae",
+      "causes"
+    ],
+    "text": "Corals can lose their symbiotic algae when stressed by changes in temperature, light, or other conditions. This makes the coral appear white or pale. Warm water is a major trigger, and NOAA also documents bleaching under cold stress and other environmental pressures."
+  },
+  {
+    "id": "recovery",
+    "title": "Bleaching survival and recovery",
+    "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html",
+    "keywords": [
+      "recover",
+      "recovery",
+      "survive",
+      "survival",
+      "death",
+      "die",
+      "dead",
+      "mortality"
+    ],
+    "text": "Bleached corals can survive and recover when conditions improve. Continued stress and prolonged algae loss increase the risk of death."
+  },
+  {
+    "id": "field-evidence",
+    "title": "Satellite indicators and field observations",
+    "url": "https://www.coralreefwatch.noaa.gov/product/5km/methodology.php",
+    "keywords": [
+      "confirm bleaching",
+      "observed bleaching",
+      "field observation",
+      "field observations",
+      "satellite",
+      "direct observation",
+      "field survey"
+    ],
+    "text": "NOAA's satellite products monitor thermal conditions associated with bleaching. Field observations document what was seen at surveyed sites. A satellite heat-stress value alone cannot confirm bleaching at a particular site or on a particular date."
+  },
+  {
+    "id": "regional-stations",
+    "title": "Regional Virtual Stations and alert codes",
+    "url": "https://coralreefwatch.noaa.gov/product/vs/description.php",
+    "keywords": [
+      "regional station",
+      "virtual station",
+      "virtual stations",
+      "alert code",
+      "alert codes",
+      "bleaching alert",
+      "90th percentile"
+    ],
+    "text": "NOAA Regional Virtual Stations summarize conditions across many satellite pixels. Regional DHW and alert level are derived using the 90th-percentile HotSpot value. NOAA publishes separate alert codes, including Bleaching Watch, Bleaching Warning, and five Alert Levels."
+  },
+  {
+    "id": "coraltemp-research",
+    "title": "Research on satellite heat stress and coral tolerance",
+    "url": "https://doi.org/10.3390/rs12233856",
+    "keywords": [
+      "published research",
+      "scientific studies",
+      "coraltemp",
+      "species tolerance",
+      "thermal thresholds",
+      "species differences",
+      "different temperatures"
+    ],
+    "text": "Skirving and colleagues describe the satellite HotSpot as a general measure of daily reef heat stress because coral species have different thermal thresholds. Their CoralTemp paper explains how DHW captures accumulated heat stress and reports associations with bleaching onset and severity."
+  }
+]

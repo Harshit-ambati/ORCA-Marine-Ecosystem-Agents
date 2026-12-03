@@ -165,10 +165,10 @@ def build_graph(use_llm: bool, turn):
             candidates = [c for c in allowed if c.startswith("Bleaching was recorded")]
             agent = "Biodiversity Agent"
         else:
-            span = (date.fromisoformat(chosen[-1]["date"]) - date.fromisoformat(chosen[0]["date"])).days + 1
+            span = (date.fromisoformat(state["end"]) - date.fromisoformat(state["start"])).days + 1
             summary = (f"Checked {len(chosen)} rows from {len({r['source'] for r in chosen})} source(s), "
-                       f"{chosen[0]['date']} to {chosen[-1]['date']}; "
-                       f"{span - len({r['date'] for r in chosen})} date(s) have no selected record in that span.")
+                       f"with records from {chosen[0]['date']} to {chosen[-1]['date']}. "
+                       f"{span - len({r['date'] for r in chosen})} date(s) in the requested period have no record.")
             ids = [r["id"] for r in chosen]
             candidates = []
             agent = "Provenance Agent"

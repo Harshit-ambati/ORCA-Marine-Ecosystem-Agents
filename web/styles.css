@@ -92,3 +92,11 @@ main{padding:0 clamp(24px,5vw,88px)}.masthead{min-height:435px;display:grid;grid
 .live-progress.failed .orbit-track{opacity:.3}.live-progress.failed .progress-active{max-width:560px;color:#d0d0d0;white-space:normal;overflow:visible}
 @media(max-width:600px){.live-progress{min-height:510px;padding:25px 22px}.progress-center{min-height:310px}.agent-orbit{width:175px;height:175px;margin-bottom:25px}.progress-active{max-width:90%;white-space:normal}.progress-agent{max-width:105px;overflow:hidden;text-overflow:ellipsis}}
 @media(prefers-reduced-motion:reduce){.progress-pulse,.orbit-track,.orbit-core,.progress-item{animation:none}}
+
+.knowledge-panel{max-width:760px}
+.knowledge-panel input[type="text"]{width:100%;margin:8px 0 12px;padding:12px;border:1px solid #555;background:#1c1c1c;color:#eee;font:inherit}
+.knowledge-panel .export-button{margin-top:12px}
+.knowledge-results{padding-left:22px}
+.knowledge-results li{margin:20px 0}
+.knowledge-results h3{margin:0 0 6px}
+.knowledge-results p{line-height:1.6;margin:0 0 6px}

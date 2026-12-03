@@ -42,6 +42,31 @@ class NOAATests(unittest.TestCase):
         self.assertEqual(result.json()["guardrail_status"], "passed")
         self.assertTrue(result.json()["claim_evidence"])
 
+    def test_provenance_counts_missing_dates_across_requested_period(self):
+        with TestClient(app) as client:
+            response = client.post("/api/investigate", json={"dataset_id": "noaa-offline",
+                "site": "Florida Keys", "start": "2023-08-08", "end": "2023-08-23",
+                "question": "Which dates are missing?"})
+        self.assertEqual(response.status_code, 200)
+        provenance = next(output for output in response.json()["specialist_outputs"]
+                          if output["task"] == "provenance")
+        self.assertIn("2023-08-10 to 2023-08-21", provenance["summary"])
+        self.assertIn("4 date(s) in the requested period have no record.", provenance["summary"])
+
+    @patch("orca.noaa.urlopen")
+    def test_live_import_rejects_invalid_windows_before_download(self, download):
+        with TestClient(app) as client:
+            for start, end, message in (
+                ("2023-08-21", "2023-08-10", "Start date must be on or before end date"),
+                ("2023-01-01", "2024-01-02", "Choose a NOAA window of at most 366 days"),
+            ):
+                with self.subTest(start=start, end=end):
+                    response = client.post("/api/noaa/import", json={"station": "florida_keys",
+                        "start": start, "end": end})
+                    self.assertEqual(response.status_code, 400)
+                    self.assertEqual(response.json()["detail"], message)
+        download.assert_not_called()
+
     @patch("orca.api.fetch_station")
     def test_live_import_route(self, fetch):
         fetch.return_value = parse_station_text(TEXT)

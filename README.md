@@ -15,6 +15,8 @@ python -m uvicorn orca.api:app --reload
 
 Open **http://127.0.0.1:8000**. Choose an example site, dates, and a question. The sample dataset is synthetic. Without an LLM key, the application executes a deterministic, evidence-first **demo workflow**; it is not represented as an LLM run.
 
+Ask about the selected reef's heat stress, bleaching observations, or data coverage. Try “What was the peak DHW?”, “Was bleaching directly observed?”, or “Which dates are missing?”. The app checks for supported topics before starting an investigation or calling a model. If a relevant question is rejected, rephrase it using one of these terms.
+
 For Gemini reasoning and independent critique, paste your key into the project-root `.env` file after `GEMINI_API_KEY=`. Save the file, then restart the server and select **LLM reasoning & critique**. The evaluation command reads the same file. A populated key in `.env` takes priority over a previously set key in PowerShell. `.env` is excluded from Git; `.env.example` shows the format. Keep the key in this file or your server environment, never in the browser UI.
 
 Alternatively, set a server-side key in the PowerShell session that starts the app:
@@ -107,6 +109,10 @@ The NOAA suite uses 24 additional archived Florida Keys records from June 1–5,
 The baseline and NOAA suites check implementation behavior against annotated records and ORCA's teaching thresholds of `<4`, `4–<8`, and `≥8` DHW. NOAA's operational alerts are reported separately. These results measure reproducibility and evidence handling. Establishing ecological predictive accuracy would require independent field observations and a validation design. See [SUBMISSION.md](SUBMISSION.md) for the demo script.
 
 The reef suite checks a matched field window at Cheeca Rocks, a 2024 window at the same reef, and separate Southeast Florida windows. GitHub Actions runs the reproducible suites against SQLite and PostgreSQL and uploads the JSON results. The optional live commands use the same reef questions as the rule-based run and report fallback counts, input size, token usage, and latency.
+
+## Scientific reference questions
+
+Open **References** to ask about DHW, temperature anomalies, bleaching, recovery, satellite evidence, or NOAA alert codes. The API route is `POST /api/knowledge/ask` with a JSON body containing `question` and optional `use_llm`. It ranks curated summaries of NOAA guidance and published research in [data/marine_references.json](data/marine_references.json) using phrase matches. The optional model selects and orders the retrieved passages. ORCA assembles the answer from those verified passages and attaches each source URL. When the model is unavailable, ORCA presents the ranked passages directly. Reef investigations continue to use measurement rows and direct observations for their findings.
 
 ## Storage and background runs
 

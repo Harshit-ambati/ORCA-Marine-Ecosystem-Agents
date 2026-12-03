@@ -380,7 +380,7 @@ $("run").addEventListener("click", async () => {
     return;
   }
   if ($("start").value > $("end").value) {
-    setStatus("The start date must be before the end date.", true);
+    setStatus("The start date must be on or before the end date.", true);
     return;
   }
   $("run").disabled = true;
@@ -421,6 +421,36 @@ $("live").addEventListener("click", () => loadSource("live", () => fetch("/api/n
   method: "POST", headers: {"Content-Type": "application/json"},
   body: JSON.stringify({station: $("noaa-station").value, start: $("start").value, end: $("end").value})
 })));
+
+$("knowledge-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = $("knowledge-submit");
+  const status = $("knowledge-status");
+  const results = $("knowledge-results");
+  results.replaceChildren();
+  button.disabled = true;
+  status.textContent = "Searching scientific references...";
+  try {
+    const answer = await parseResponse(await fetch("/api/knowledge/ask", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question: $("knowledge-question").value, use_llm: $("knowledge-llm").checked}),
+    }));
+    status.textContent = answer.message || (answer.mode === "fallback" ?
+      "AI selection was unavailable. Showing matching references." : "");
+    results.replaceChildren(...answer.passages.map((passage) => {
+      const item = node("li", "");
+      const link = sourceLink(passage.url);
+      if (link.tagName === "A") link.textContent = "Read source";
+      item.append(node("h3", passage.title), node("p", passage.text), link);
+      return item;
+    }));
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
 
 async function initialize() {
   await loadSource("sample", () => fetch("/api/datasets/sample"));

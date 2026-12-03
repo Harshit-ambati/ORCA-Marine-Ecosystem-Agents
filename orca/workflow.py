@@ -6,6 +6,7 @@ import io
 import json
 import math
 import os
+import re
 import ssl
 from datetime import date
 from pathlib import Path
@@ -18,6 +19,33 @@ load_local_env()
 
 REQUIRED = {"site", "date", "sea_surface_temp_c", "temp_anomaly_c", "dhw_c_weeks", "bleaching_observed", "source"}
 MAX_ROWS = 10000
+
+_MEASUREMENT_TOPIC = re.compile(
+    r"\b(?:bleaching|bleached|dhw|ssta?|degree heating weeks?|(?:heat|thermal) stress|"
+    r"(?:sea surface|ocean|reef) temperatures?|temperature anomal(?:y|ies)|"
+    r"noaa (?:seven day )?(?:maximum )?alerts?(?: codes?)?)\b"
+)
+_PROVENANCE_TOPIC = re.compile(
+    r"\b(?:provenance|(?:data|dataset|record|evidence|date) (?:coverage|gaps|quality|sources|reliability)|"
+    r"coverage gaps|missing (?:records|measurements|dates)|"
+    r"(?:satellite|field|noaa) (?:data|records|measurements|observations|sources)|"
+    r"(?:which|what) sources (?:were|are) used|(?:what|which) dates (?:are|were) missing)\b|"
+    r"^(?:how many (?:matching |selected )?(?:records|measurements|observations)(?: are there| do we have)?|"
+    r"where (?:(?:did|do|does) (?:the|these|this|our) (?:data|records|dataset) come from|"
+    r"(?:is|are) (?:the|these|this|our) (?:data|records|dataset) from))$"
+)
+_CONTEXTUAL_QUESTION = re.compile(
+    r"what happened(?: (?:here|at this (?:reef|site)|during this period))?|"
+    r"(?:what (?:is|was|s) the )?(?:risk|(?:highest |peak |maximum )?(?:seven day )?alert code|water temperature)"
+    r"(?: (?:here|at this (?:reef|site)|(?:in|during) this period))?|"
+    r"(?:summarize|describe) (?:the|these|this|our) (?:selected )?(?:records|data|dataset|evidence)|"
+    r"what (?:do|does) (?:the|these|this|our) (?:selected )?(?:records|data|dataset|evidence) "
+    r"(?:show|say|tell us)"
+)
+
+
+def _question_words(question: str) -> str:
+    return " ".join(re.findall(r"[^\W_]+", question.casefold()))
 
 
 class DataError(ValueError):
@@ -88,7 +116,9 @@ def _task_plan(question: str, has_station_data: bool) -> list[str]:
     q = question.lower()
     bio = any(word in q for word in ("bleach", "coral", "biodivers", "observ", "health", "species"))
     ocean = any(word in q for word in ("heat", "stress", "temperature", "thermal", "dhw", "anomal", "sst"))
-    source = any(word in q for word in ("source", "provenance", "quality", "missing", "coverage", "reliab"))
+    source = bool(_PROVENANCE_TOPIC.search(_question_words(question))) or any(
+        word in q for word in ("source", "provenance", "quality", "missing", "coverage", "reliab")
+    )
     tasks = ["ocean"]  # The risk category always needs a measurement check.
     if bio or not (ocean or source):
         tasks.append("biodiversity")
@@ -171,6 +201,12 @@ def validate_investigation(site: str, start: str, end: str,
         raise DataError("Start date must be on or before end date")
     if not site.strip() or not question.strip() or len(question) > 500:
         raise DataError("Provide a site and a question of 1 to 500 characters")
+    words = _question_words(question)
+    if not (_MEASUREMENT_TOPIC.search(words) or _PROVENANCE_TOPIC.search(words)
+            or _CONTEXTUAL_QUESTION.fullmatch(words)):
+        raise DataError(
+            "Ask about coral heat stress, bleaching observations, or data coverage for the selected reef and dates."
+        )
     if use_llm and not os.getenv("GEMINI_API_KEY" if _provider() == "gemini" else "OPENAI_API_KEY"):
         raise DataError("Set the selected provider's API key on the server before enabling LLM mode")
 

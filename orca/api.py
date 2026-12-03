@@ -13,6 +13,7 @@ from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from .datasets import DATASETS, OFFLINE, SAMPLE
+from .knowledge import answer_question
 from .noaa import STATIONS, fetch_station
 from .storage import store
 from .workflow import DataError, investigate, parse_csv, validate_investigation
@@ -28,6 +29,11 @@ class Investigation(BaseModel):
     site: str = Field(min_length=1, max_length=120)
     start: str
     end: str
+    question: str = Field(min_length=1, max_length=500)
+    use_llm: bool = False
+
+
+class ReferenceQuestion(BaseModel):
     question: str = Field(min_length=1, max_length=500)
     use_llm: bool = False
 
@@ -63,6 +69,14 @@ def dataset_info(dataset_id, rows):
             "start": min(r["date"] for r in rows), "end": max(r["date"] for r in rows),
             "rows": len(rows), "synthetic": all(r["source"].lower().startswith("synthetic") for r in rows),
             "source": rows[0]["source"]}
+
+
+@app.post("/api/knowledge/ask")
+def ask_reference_question(request: ReferenceQuestion):
+    try:
+        return answer_question(request.question, request.use_llm)
+    except DataError as exc:
+        raise HTTPException(400, str(exc)) from exc
 
 
 @app.get("/api/noaa/stations")
