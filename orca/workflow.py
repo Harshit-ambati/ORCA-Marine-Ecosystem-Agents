@@ -127,6 +127,15 @@ def _task_plan(question: str, has_station_data: bool) -> list[str]:
     return tasks
 
 
+def _gemini_client():
+    from google import genai  # Optional server-only dependency.
+    http_options = {"timeout": 30000, "retry_options": {"attempts": 2}}
+    if os.name == "nt" and not os.getenv("SSL_CERT_FILE"):
+        # The SDK otherwise uses certifi, which can miss a CA trusted by Windows.
+        http_options["client_args"] = {"verify": ssl.create_default_context()}
+    return genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options=http_options)
+
+
 def _llm(role: str, prompt: dict[str, Any], schema: dict[str, Any]) -> dict[str, Any]:
     if prompt_bytes(prompt) > MAX_PROMPT_BYTES:
         raise DataError("The investigation exceeds the model input budget. Use a shorter question or rule-based mode.")
@@ -143,13 +152,7 @@ def _llm(role: str, prompt: dict[str, Any], schema: dict[str, Any]) -> dict[str,
     elif role in ("ocean", "biodiversity", "provenance"):
         instructions += " Select claims verbatim from candidate_claims only. Request a source review if provenance is uncertain."
     if _provider() == "gemini":
-        from google import genai  # Optional server-only dependency.
-        http_options = {"timeout": 30000, "retry_options": {"attempts": 2}}
-        if os.name == "nt" and not os.getenv("SSL_CERT_FILE"):
-            # The SDK otherwise uses certifi, which can miss a CA trusted by Windows.
-            http_options["client_args"] = {"verify": ssl.create_default_context()}
-        with genai.Client(api_key=os.environ["GEMINI_API_KEY"],
-                          http_options=http_options) as client:
+        with _gemini_client() as client:
             response = client.models.generate_content(
                 model=_model_name(), contents=json.dumps(prompt),
                 config={"system_instruction": instructions,

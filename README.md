@@ -112,7 +112,7 @@ The reef suite checks a matched field window at Cheeca Rocks, a 2024 window at t
 
 ## Scientific reference questions
 
-Open **References** to ask about DHW, temperature anomalies, bleaching, recovery, satellite evidence, or NOAA alert codes. The API route is `POST /api/knowledge/ask` with a JSON body containing `question` and optional `use_llm`. It ranks curated summaries of NOAA guidance and published research in [data/marine_references.json](data/marine_references.json) using phrase matches. The optional model selects and orders the retrieved passages. ORCA assembles the answer from those verified passages and attaches each source URL. When the model is unavailable, ORCA presents the ranked passages directly. Reef investigations continue to use measurement rows and direct observations for their findings.
+Open **References** to ask about DHW, temperature anomalies, bleaching, recovery, satellite evidence, or NOAA alert codes. The API route is `POST /api/knowledge/ask` with a JSON body containing `question` and optional `use_llm`. It ranks curated summaries of NOAA guidance and published research in [data/marine_references.json](data/marine_references.json) using phrase matches. The optional model selects and orders the retrieved passages. ORCA assembles the answer from those verified passages and attaches each source URL. With AI enabled and a server-side GEMINI_API_KEY, ORCA uses gemini-embedding-001 and cosine similarity when phrase matching finds nothing. It caches the reference vectors in memory and publishes semantic matches after the passage review. If AI is unavailable, phrase matches remain available. Reef investigations continue to use measurement rows and direct observations for their findings.
 
 ## Storage and background runs
 
